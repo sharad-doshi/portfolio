@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Goal Comparison Tool · Sharad Doshi</title>
     <meta name="description" content="Reviewers only spend time on cases that need a closer look.">
+    <meta property="og:title" content="Goal Comparison Tool · Sharad Doshi">
+    <meta property="og:description" content="Reviewers only spend time on cases that need a closer look.">
+    <meta property="og:image" content="og.png">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
@@ -40,36 +45,22 @@
         <h2>The review process shaped the product</h2>
         <p>After running the desktop app with a colleague, I built an AppSheet view for people working through a batch. It grouped the comparisons into runs and let reviewers focus on higher-priority items. Their feedback helped me catch cases where a goal looked missing because it had been categorized differently, and refine when a change to a long-term goal was worth a second look.</p>
         <p>That changed where reviewers started. If the goals carried forward, there was no manual review. If something needed attention, the reviewer could go straight to the flagged goal, see the comparison behind it, and decide whether to follow up with the clinician.</p>
+
+        <h2>What I delivered</h2>
+        <p>I built the local PDF parser, comparison logic, Windows desktop app, and AppSheet review workflow. Reviewers could start from the two reports they already had, see what the tool extracted, and spend their time on flagged cases. Concordant cases required no manual review. Flagged cases took about 20 minutes to review.</p>
       </div>
 
       <section class="walkthrough" aria-labelledby="gc-walkthrough">
-        <h2 id="gc-walkthrough">Two reports and the resulting flags</h2>
-        <p class="walkthrough-note">Illustrative example. Fictional report excerpts for a sample client, not a product screenshot.</p>
-        <div class="report-grid">
-          <article class="panel">
-            <h3>Previous report</h3>
-            <ul>
-              <li>Long-term goal: Request help. Short-term target: Request help with a gesture. Success criterion: 80% of opportunities.</li>
-              <li>Long-term goal: Follow a two-step instruction. Short-term target: Follow a two-step instruction with a model. Success criterion: 80% of opportunities.</li>
-              <li>Long-term goal: Waiting. Short-term target: Tolerate waiting for 30 seconds.</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Current report</h3>
-            <ul>
-              <li>Long-term goal: Request help. Short-term target: Request help with a gesture. Success criterion: 80% of opportunities.</li>
-              <li>Long-term goal: Follow a two-step instruction. Short-term target: Follow a two-step instruction with a model. Success criterion: 90% of opportunities.</li>
-              <li>Long-term goal: Self-management. Short-term target: Tolerate waiting for 30 seconds.</li>
-            </ul>
-          </article>
-        </div>
-        <div class="flag-list">
-          <h3>Scorecard flags</h3>
-          <ul>
-            <li><strong>Unchanged goal.</strong> Request help with a gesture carried forward with the same success criterion. No flag.</li>
-            <li><strong>Changed success criterion.</strong> Follow a two-step instruction with a model moved from 80% to 90%. Flagged for review.</li>
-            <li><strong>Target moved under a different parent.</strong> Tolerate waiting for 30 seconds moved from Waiting to Self-management. Flagged for review.</li>
-          </ul>
+        <h2 id="gc-walkthrough">From two reports to a scorecard</h2>
+        <p class="walkthrough-note">Illustrative diagram, not a product screenshot.</p>
+        <div class="flow" role="img" aria-label="Two reports to extraction to matching to scorecard">
+          <div class="flow-step"><strong>Two reports</strong><span>Previous and current</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Extraction</strong><span>Local PDF parser</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Matching</strong><span>Goal-by-goal rules</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Scorecard</strong><span>Concordant or flagged</span></div>
         </div>
       </section>
 
@@ -81,7 +72,12 @@
 
     <footer class="site-footer">
       <p class="name">Sharad Doshi</p>
-      <p>Software for clearer internal workflows.</p>
+      <p>Based in New York</p>
+      <p class="footer-links">
+        <a href="mailto:sharadozdoshi@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/sharad-doshi-0731971a9">LinkedIn</a>
+        <a href="resume.pdf">Resume</a>
+      </p>
     </footer>
   </body>
 </html>

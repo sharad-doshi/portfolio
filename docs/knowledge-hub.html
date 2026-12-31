@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Knowledge Hub · Sharad Doshi</title>
     <meta name="description" content="A staff handbook people could actually find answers in.">
+    <meta property="og:title" content="Knowledge Hub · Sharad Doshi">
+    <meta property="og:description" content="A staff handbook people could actually find answers in.">
+    <meta property="og:image" content="og.png">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
@@ -27,6 +32,7 @@
         <div class="meta-list">
           <p><strong>My role</strong> · Full-stack development, deployment setup, and technical evaluation</p>
           <p><strong>Stack</strong> · React, TypeScript, Express, tRPC, MySQL, Notion API, Railway</p>
+          <p><strong>Status</strong> · [TODO shipped/pilot]</p>
         </div>
 
         <h2>Why I built it</h2>
@@ -34,7 +40,7 @@
         <p>I wanted to make two things easier. Staff needed one place to look for guidance that applied to them. Handbook owners needed to update the source without also maintaining a separate site and navigation tree.</p>
 
         <h2>How I built the reader</h2>
-        <p>I used Notion as the editing surface for the hub and synced its content into MySQL. That gave me a way to build the reader around handbooks, sections, and pages instead of asking staff to learn the underlying document structure. We used sample content to test what the experience would feel like while the team worked through connecting real materials.</p>
+        <p>I used Notion as the editing surface for the hub and synced its content into MySQL. That gave me a way to build the reader around handbooks, sections, and pages instead of asking staff to learn the underlying document structure.</p>
         <p>I built the React interface and the API, then used metadata to decide where pages showed up. I also tested the same role and region rules in browse and search so the two experiences would agree. When a search came back empty, I logged it so a handbook owner could look into whether the wording was off or the guidance was missing.</p>
 
         <h2>The sync needed its own workflow</h2>
@@ -45,24 +51,16 @@
       </div>
 
       <section class="walkthrough" aria-labelledby="kh-walkthrough">
-        <h2 id="kh-walkthrough">Handbook update, from edit to search</h2>
-        <p class="walkthrough-note">Illustrative example. Fictional handbook content, not a product screenshot.</p>
-        <div class="steps">
-          <article class="panel">
-            <h3>1. Edit in Notion</h3>
-            <p><span class="label">Handbook / page</span>Clinic Operations · Visitor check-in</p>
-            <p><span class="label">Updated guidance</span>Ask visitors to sign the log and confirm the appointment name before they wait.</p>
-          </article>
-          <article class="panel">
-            <h3>2. Single-page refresh</h3>
-            <p><span class="label">Admin action</span>Refresh this page</p>
-            <p><span class="label">Job status</span>Complete. Visitor check-in was written to the handbook store.</p>
-          </article>
-          <article class="panel">
-            <h3>3. Search</h3>
-            <p><span class="label">Query</span>visitor check-in</p>
-            <p><span class="label">Result</span>Clinic Operations → Visitor check-in. Ask visitors to sign the log and confirm the appointment name before they wait.</p>
-          </article>
+        <h2 id="kh-walkthrough">From Notion edit to search</h2>
+        <p class="walkthrough-note">Illustrative diagram, not a product screenshot.</p>
+        <div class="flow" role="img" aria-label="Notion to sync job to MySQL to search">
+          <div class="flow-step"><strong>Notion</strong><span>Handbook edit</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Sync job</strong><span>Workspace or single page</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>MySQL</strong><span>Handbook store</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Search</strong><span>Staff reader</span></div>
         </div>
       </section>
 
@@ -74,7 +72,12 @@
 
     <footer class="site-footer">
       <p class="name">Sharad Doshi</p>
-      <p>Software for clearer internal workflows.</p>
+      <p>Based in New York</p>
+      <p class="footer-links">
+        <a href="mailto:sharadozdoshi@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/sharad-doshi-0731971a9">LinkedIn</a>
+        <a href="resume.pdf">Resume</a>
+      </p>
     </footer>
   </body>
 </html>

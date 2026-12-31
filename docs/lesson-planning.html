@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lesson Planning Tool · Sharad Doshi</title>
     <meta name="description" content="Helping curriculum leads get from a learning objective to a lesson they could teach.">
+    <meta property="og:title" content="Lesson Planning Tool · Sharad Doshi">
+    <meta property="og:description" content="Helping curriculum leads get from a learning objective to a lesson they could teach.">
+    <meta property="og:image" content="og.png">
+    <meta property="og:type" content="article">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
@@ -34,7 +39,7 @@
         <p>We had prior decks, transcripts, and handbooks that could help answer those questions, but authors still had to pull the right pieces together. A generic draft could read well and still miss what the lesson was supposed to teach or speak to the wrong audience.</p>
 
         <h2>We started with one lesson and a few strong examples</h2>
-        <p>We chose an introductory child-development lesson for the first test. I built the initial workspace in Cursor and worked with curriculum leads to decide what source material to use and what questions to ask the subject-matter expert. We considered using a short voice note so the expert could talk through the examples and teaching points before organizing them into an outline.</p>
+        <p>We chose an introductory child-development lesson for the first test. I built the initial workspace in Cursor and worked with curriculum leads to decide what source material to use and what questions to ask the subject-matter expert.</p>
         <p>We picked a few strong prior trainings as references. The archive was useful, but its contents varied in quality and relevance to a given lesson. I carried that decision into the retrieval pipeline. The lesson request specifies the audience, length, objectives, and must-cover points, and the tool pulls approved material that fits that request.</p>
 
         <h2>I built the app around what happens after the first draft</h2>
@@ -46,46 +51,33 @@
       </div>
 
       <section class="walkthrough" aria-labelledby="lp-walkthrough">
-        <h2 id="lp-walkthrough">From brief to a revision the owner can accept or reject</h2>
-        <p class="walkthrough-note">Illustrative example. Fictional lesson content, not a product screenshot.</p>
-        <article class="panel">
-          <h3>Brief</h3>
-          <ul>
-            <li>Lesson: How children learn</li>
-            <li>Audience: New clinicians</li>
-            <li>Length: 30 minutes</li>
-            <li>Objective: Explain two learning principles a new clinician will use in session.</li>
-            <li>Must cover: Reinforcement and prompting</li>
-            <li>Approved sources: two prior training notes on early learning and session practice</li>
-          </ul>
-        </article>
-        <div class="plan-grid">
-          <article class="panel">
-            <h3>First outline excerpt</h3>
-            <ul>
-              <li>Open by defining reinforcement.</li>
-              <li>Name prompting as a second principle.</li>
-              <li>Pause for one practice example from the clinician.</li>
-            </ul>
-          </article>
-          <article class="panel">
-            <h3>Author feedback and revision</h3>
-            <p><span class="label">Feedback</span>Start with a session example before defining the term. Keep the language aimed at a new clinician.</p>
-            <p><span class="label">Revision</span>Open with a child reaching for a toy after a prompt is faded. Then name reinforcement, show one prompting example, and pause for the clinician to try the same sequence.</p>
-            <p><span class="label">Owner decision</span>The lesson owner can accept this revision or reject it and keep the prior draft.</p>
-          </article>
+        <h2 id="lp-walkthrough">From source material to a reviewed revision</h2>
+        <p class="walkthrough-note">Illustrative diagram, not a product screenshot.</p>
+        <div class="flow" role="img" aria-label="Source to outline to clinician review to revision">
+          <div class="flow-step"><strong>Source</strong><span>Approved materials</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Outline</strong><span>Draft from the brief</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Clinician review</strong><span>Feedback on the draft</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step"><strong>Revision</strong><span>Accept or reject</span></div>
         </div>
       </section>
 
       <nav class="case-nav" aria-label="Case study">
         <a href="goal-comparison.html">Previous: Goal Comparison Tool</a>
-        <a href="index.html#work">Back to selected work</a>
+        <a href="knowledge-hub.html">Next: Knowledge Hub</a>
       </nav>
     </main>
 
     <footer class="site-footer">
       <p class="name">Sharad Doshi</p>
-      <p>Software for clearer internal workflows.</p>
+      <p>Based in New York</p>
+      <p class="footer-links">
+        <a href="mailto:sharadozdoshi@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/sharad-doshi-0731971a9">LinkedIn</a>
+        <a href="resume.pdf">Resume</a>
+      </p>
     </footer>
   </body>
 </html>
