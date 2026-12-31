@@ -24,19 +24,28 @@
         <p class="eyebrow"><span class="project-num">03</span> / Web app &amp; generation pipeline</p>
         <h1>Lesson Planning Tool</h1>
         <p class="deck">I built a tool to help clinicians turn what they know into a lesson someone else can teach</p>
+        <p class="tldr"><strong>TLDR</strong> · I built a tool that gives a clinician a first draft, then keeps them in the review and revision loop. 131 lessons went from 30-45 minutes to 10-20.</p>
       </header>
 
       <div class="prose">
         <p>We were rebuilding training for new clinicians at Soar. We had a map of what people needed to learn, and we had years of training decks, handbooks, and transcripts to pull from. The work was getting from those materials to a lesson someone could actually teach. For each topic, a clinician had to decide what to explain first, what example to use, and where to give a new hire a chance to practice.</p>
         <p>I built a tool that gave the person writing the lesson a first draft based on the curriculum and the materials we'd approved. They could then spend their time on the parts that needed their judgment, like whether an example would make sense to someone new.</p>
 
-        <h2>We started with one lesson</h2>
-        <p>We picked an introductory lesson on child development to test the idea. I worked with the curriculum leads to figure out what we'd need from the clinician writing it. The learning objectives were a starting point. We also wanted to know what they'd make sure to cover, which example they'd use, and where a new clinician might get stuck. One idea was to have the clinician talk through those questions in a short voice note and use that as input for the outline.</p>
-        <p>I built the first version in Cursor. We picked a few strong lessons to show what good looked like and used approved training materials for the content itself. I set up the tool to pull relevant material for the specific lesson, using its audience, objectives, length, and must-cover points. That made the draft specific enough for someone to react to and revise.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">We started with one lesson</button></h2>
+          <div class="collapse-body">
+            <p>We picked an introductory lesson on child development to test the idea. I worked with the curriculum leads to figure out what we'd need from the clinician writing it. The learning objectives were a starting point. We also wanted to know what they'd make sure to cover, which example they'd use, and where a new clinician might get stuck. One idea was to have the clinician talk through those questions in a short voice note and use that as input for the outline.</p>
+            <p>I built the first version in Cursor. We picked a few strong lessons to show what good looked like and used approved training materials for the content itself. I set up the tool to pull relevant material for the specific lesson, using its audience, objectives, length, and must-cover points. That made the draft specific enough for someone to react to and revise.</p>
+          </div>
+        </section>
 
-        <h2>I built a place to review and revise the draft</h2>
-        <p>I turned that first version into an app where someone could pick a lesson from the curriculum, start with its objectives, and generate an outline. The draft gave them a teaching sequence, examples, and places to pause or practice. The tool could check whether the outline mentioned the required points. The person writing the lesson still decided whether it explained those points well.</p>
-        <p>When an author gave feedback, the app produced a new draft and kept the earlier one so they could compare the two and decide whether to accept the change. I added a history of revisions and a way to see which lessons were ready to hand off. I also compared generated drafts with strong existing outlines and used that to adjust how much detail the tool gave a clinician.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built a place to review and revise the draft</button></h2>
+          <div class="collapse-body">
+            <p>I turned that first version into an app where someone could pick a lesson from the curriculum, start with its objectives, and generate an outline. The draft gave them a teaching sequence, examples, and places to pause or practice. The tool could check whether the outline mentioned the required points. The person writing the lesson still decided whether it explained those points well.</p>
+            <p>When an author gave feedback, the app produced a new draft and kept the earlier one so they could compare the two and decide whether to accept the change. I added a history of revisions and a way to see which lessons were ready to hand off. I also compared generated drafts with strong existing outlines and used that to adjust how much detail the tool gave a clinician.</p>
+          </div>
+        </section>
       </div>
 
       <figure class="case-figure" id="lesson-planning" aria-labelledby="lesson-heading">
@@ -86,8 +95,19 @@
       </figure>
 
       <div class="prose">
-        <h2>What the team got out of it</h2>
-        <p>The tool gave the training team a way to go from a curriculum objective to an outline a clinician could review and hand off for slides. The sample outlines show what that looked like: a clear set of objectives, points in the order you'd teach them, examples and practice prompts, and a list of what the draft drew from. The clinician could focus their feedback on what a new hire needed to learn and leave the next person with a draft they could work from.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What the team got out of it</button></h2>
+          <div class="collapse-body">
+            <p>The tool gave the training team a way to go from a curriculum objective to an outline a clinician could review and hand off for slides. The sample outlines show what that looked like: a clear set of objectives, points in the order you'd teach them, examples and practice prompts, and a list of what the draft drew from. The clinician could focus their feedback on what a new hire needed to learn and leave the next person with a draft they could work from.</p>
+          </div>
+        </section>
+
+        <section class="collapse-section outcome-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
+          <div class="collapse-body">
+            <p class="outcome-copy"><span class="stat">131</span> lessons produced for clinical directors. Time per lesson went from <span class="stat">30-45 minutes</span> to <span class="stat">10-20</span>.</p>
+          </div>
+        </section>
 
         <div class="meta-list">
           <p><strong>What I built</strong> · The curriculum picker, source retrieval, outline generation, and the app for feedback and revisions.</p>
@@ -111,5 +131,6 @@
       </p>
     </footer>
     <script src="js/figures.js"></script>
+    <script src="js/collapse.js"></script>
   </body>
 </html>

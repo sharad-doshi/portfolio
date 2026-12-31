@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sharad Doshi</title>
-    <meta name="description" content="I build tools. Mostly I take a messy process, break it down, and build something that makes it easier to run.">
+    <meta name="description" content="I'm an operator who loves to build. Product / Deployment. Based in New York.">
     <meta property="og:title" content="Sharad Doshi">
-    <meta property="og:description" content="I build tools. Mostly I take a messy process, break it down, and build something that makes it easier to run.">
+    <meta property="og:description" content="I'm an operator who loves to build. Product / Deployment. Based in New York.">
     <meta property="og:image" content="og.png">
     <meta property="og:type" content="website">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,7 +23,6 @@
       <section class="hero">
         <h1>Sharad Doshi</h1>
         <p class="hero-title">Product / Deployment</p>
-        <p class="lede">I build tools. Mostly I take a messy process, break it down, and build something that makes it easier to run.</p>
         <p class="hero-links">
           <a href="mailto:sharadozdoshi@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/sharad-doshi-0731971a9">LinkedIn</a>
@@ -31,23 +30,30 @@
         </p>
       </section>
 
-      <section class="about" id="about">
-        <h2>About</h2>
-        <p>I work in Clinical Enterprise Operations at Soar Autism Center. My job is basically sitting with BCBAs (the clinicians who design therapy plans), Case Supervisors, and center teams, figuring out where their workflows break, and building tools to fix them. I run the rollout too, training, feedback, fixing what does not work in practice. Before Soar I was at BCG. Based in New York.</p>
+      <section class="about collapse-section" id="about">
+        <h2><button type="button" class="collapse-toggle" aria-expanded="true">About</button></h2>
+        <div class="collapse-body">
+          <p>I'm an operator who loves to build - I spend a lot of time figuring out how my team conducts a piece of work and build tools that make said work easier to do.</p>
+          <p class="user-count">
+            <span class="user-count-value" id="user-count" aria-live="polite">2,679</span>
+            <span class="user-count-label">users of tools</span>
+          </p>
+        </div>
       </section>
 
-      <section class="work" id="work">
-        <h2>Selected work</h2>
+      <section class="work collapse-section" id="work">
+        <h2><button type="button" class="collapse-toggle" aria-expanded="true">Selected work</button></h2>
+        <div class="collapse-body">
 
         <a class="project" href="knowledge-hub.html">
           <p class="project-meta"><span class="project-num">01</span> / Internal web app</p>
           <div>
             <h3>Knowledge Hub</h3>
-            <p>I built one place for staff to find the guidance that applied to them.</p>
+            <p class="project-tldr"><strong>TLDR</strong> · I built one place for staff to find the guidance that applied to them. It is in pilot and rolling out to 2,000+ staff.</p>
             <div class="project-facts">
               <p><strong>Role</strong> · I built the reader, API, search, sync jobs, and admin tools, and set up CI and deployment.</p>
               <p><strong>Stack</strong> · React, TypeScript, Express, tRPC, MySQL, Notion API, Railway</p>
-              <p class="project-outcome"><strong>Outcome</strong> · In production and still in pilot</p>
+              <p class="project-outcome"><strong>Outcome</strong> · Piloting, rolling out to 2,000+ staff</p>
             </div>
             <span class="read-link">Read case study</span>
           </div>
@@ -58,11 +64,11 @@
           <p class="project-meta"><span class="project-num">02</span> / Internal tool</p>
           <div>
             <h3>Goal Comparison</h3>
-            <p>I built a way to tell which clinical reports actually needed a closer look.</p>
+            <p class="project-tldr"><strong>TLDR</strong> · I built a first pass that tells the audit team which reports need a closer look. Review dropped from ~90 minutes to none when goals align, or ~20 minutes when flagged.</p>
             <div class="project-facts">
               <p><strong>Role</strong> · HTML and PDF extraction, comparison rules, tests, and the reviewer interface</p>
               <p><strong>Stack</strong> · Python, local PDF parsing</p>
-              <p class="project-outcome"><strong>Outcome</strong> · In production and used by the audit team</p>
+              <p class="project-outcome"><strong>Outcome</strong> · ~90 min to ~20 min per case, 40 cases a month</p>
             </div>
             <span class="read-link">Read case study</span>
           </div>
@@ -73,16 +79,17 @@
           <p class="project-meta"><span class="project-num">03</span> / Web app &amp; generation pipeline</p>
           <div>
             <h3>Lesson Planning Tool</h3>
-            <p>I built a tool to help clinicians turn what they know into a lesson someone else can teach.</p>
+            <p class="project-tldr"><strong>TLDR</strong> · I built a tool that turns what a clinician knows into a lesson someone else can teach. 131 lessons, from 30-45 minutes down to 10-20.</p>
             <div class="project-facts">
               <p><strong>Role</strong> · The curriculum picker, source retrieval, outline generation, and the app for feedback and revisions</p>
               <p><strong>Stack</strong> · Python, Streamlit, OpenAI, MySQL, Railway</p>
-              <p class="project-outcome"><strong>Outcome</strong> · A draft a clinician can review and hand off for slides</p>
+              <p class="project-outcome"><strong>Outcome</strong> · 131 lessons, 30-45 min to 10-20 min each</p>
             </div>
             <span class="read-link">Read case study</span>
           </div>
           <span class="project-arrow" aria-hidden="true">→</span>
         </a>
+        </div>
       </section>
     </main>
 
@@ -95,5 +102,7 @@
         <a href="resume.pdf">Resume</a>
       </p>
     </footer>
+    <script src="js/users.js"></script>
+    <script src="js/collapse.js"></script>
   </body>
 </html>

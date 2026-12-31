@@ -146,26 +146,13 @@ a:focus-visible {
   letter-spacing: 0.04em;
 }
 
-.lede {
-  max-width: 38rem;
-  margin: 1.15rem 0 0;
-  color: var(--text-soft);
-  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-  line-height: 1.45;
-}
-
 .hero h1,
-.hero-title,
-.hero .lede {
+.hero-title {
   animation: hero-fade-up 500ms ease both;
 }
 
 .hero-title {
   animation-delay: 70ms;
-}
-
-.hero .lede {
-  animation-delay: 130ms;
 }
 
 @keyframes hero-fade-up {
@@ -337,6 +324,128 @@ a:focus-visible {
   max-width: 40rem;
   margin: 0;
   color: var(--text-soft);
+}
+
+.about .user-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 1.7rem 0 0.55rem;
+}
+
+.user-count-value {
+  display: inline-flex;
+  align-items: flex-end;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  color: var(--text);
+  transition: color 200ms ease;
+}
+
+.digit.is-changing {
+  color: var(--accent);
+}
+
+.digit-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 520ms ease;
+}
+
+.digit.is-rolling .digit-strip {
+  transition-duration: 520ms;
+}
+
+.digit-strip span {
+  display: block;
+  height: 1em;
+}
+
+.digit-sep {
+  display: inline-block;
+  padding: 0 0.02em;
+}
+
+.user-count-label {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.stat {
+  display: block;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  line-height: 1.1;
+}
+
+.tldr,
+.project-tldr {
+  max-width: 40rem;
+  color: var(--text-soft);
+}
+
+.tldr {
+  margin: 1.15rem 0 0;
+}
+
+.tldr strong,
+.project-tldr strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.outcome-copy {
+  max-width: 40rem;
+}
+
+.outcome-copy .stat {
+  display: inline;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.collapse-toggle {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collapse-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.collapse-body {
+  overflow: hidden;
+  transition: max-height 280ms ease, opacity 200ms ease;
+}
+
+.collapse-section.is-collapsed .collapse-body {
+  opacity: 0;
+}
+
+.prose .collapse-section h2 {
+  margin-top: 3.2rem;
+}
+
+.prose .collapse-section:first-child h2 {
+  margin-top: 0;
 }
 
 .site-footer {
@@ -624,6 +733,10 @@ a:focus-visible {
     margin-bottom: 2.6rem;
   }
 
+  .user-count {
+    flex-wrap: wrap;
+  }
+
   .project {
     grid-template-columns: 1fr;
     gap: 0.35rem;
@@ -653,9 +766,17 @@ a:focus-visible {
   }
 
   .hero h1,
-  .hero-title,
-  .hero .lede {
+  .hero-title {
     opacity: 1;
     transform: none;
+  }
+
+  .collapse-body {
+    max-height: none !important;
+    opacity: 1 !important;
+  }
+
+  .digit-strip {
+    transition: none;
   }
 }

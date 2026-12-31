@@ -24,6 +24,7 @@
         <p class="eyebrow"><span class="project-num">02</span> / Internal tool</p>
         <h1>Goal Comparison</h1>
         <p class="deck">I built a way to tell which clinical reports actually needed a closer look</p>
+        <p class="tldr"><strong>TLDR</strong> · I built a first pass that tells the audit team which reports need a closer look. Cases that line up need no manual review. Flagged cases take about 20 minutes, down from about 90.</p>
       </header>
 
       <div class="prose">
@@ -78,17 +79,36 @@
       </figure>
 
       <div class="prose">
-        <h2>What made the review hard</h2>
-        <p>Say a child's goal is to ask for help. One report might say the child asks for help independently, and the next might say they do it with a prompt. A few words changed, but so did what's being measured. A goal might also disappear because the child mastered it, because the clinician decided to stop working on it, or because it was left out of the report.</p>
-        <p>Those are different situations. The compliance team needed to see what changed and decide whether to ask the clinician about it. Getting to that point meant digging through tables in two reports and figuring out which goals and smaller targets belonged together.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What made the review hard</button></h2>
+          <div class="collapse-body">
+            <p>Say a child's goal is to ask for help. One report might say the child asks for help independently, and the next might say they do it with a prompt. A few words changed, but so did what's being measured. A goal might also disappear because the child mastered it, because the clinician decided to stop working on it, or because it was left out of the report.</p>
+            <p>Those are different situations. The compliance team needed to see what changed and decide whether to ask the clinician about it. Getting to that point meant digging through tables in two reports and figuring out which goals and smaller targets belonged together.</p>
+          </div>
+        </section>
 
-        <h2>I built the parser and tested it with a reviewer</h2>
-        <p>I started by building an HTML-to-Excel converter so I could sit down with a clinical reviewer and go through what it pulled out. That helped me see how they read the reports. A smaller target usually belongs under a broader goal, for example, but some goals stand on their own. If the parser missed a row or put a target under the wrong heading, the tool could send the team looking for a problem that wasn't there.</p>
-        <p>I also built the local PDF parser so reviewers could start with the files they already had. I kept extraction and comparison separate so I could tell whether a bad result came from reading the report or matching the goals. I wrote rules for changes to what's measured and for goals marked mastered or discontinued, then added tests for examples that had tripped it up.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built the parser and tested it with a reviewer</button></h2>
+          <div class="collapse-body">
+            <p>I started by building an HTML-to-Excel converter so I could sit down with a clinical reviewer and go through what it pulled out. That helped me see how they read the reports. A smaller target usually belongs under a broader goal, for example, but some goals stand on their own. If the parser missed a row or put a target under the wrong heading, the tool could send the team looking for a problem that wasn't there.</p>
+            <p>I also built the local PDF parser so reviewers could start with the files they already had. I kept extraction and comparison separate so I could tell whether a bad result came from reading the report or matching the goals. I wrote rules for changes to what's measured and for goals marked mastered or discontinued, then added tests for examples that had tripped it up.</p>
+          </div>
+        </section>
 
-        <h2>I built the review around the questions the team had to answer</h2>
-        <p>Once the comparison worked, I built a reviewer interface so the team could work through a batch and start with the cases that needed attention. Their feedback helped me fix goals that looked missing because they had been categorized differently and cut down flags for edits that didn't need follow-up.</p>
-        <p>We pushed the tool to a production site, and the audit team uses it to review reports. When a case is flagged, the reviewer can go straight to the goal, see the older and newer versions, and decide if there's a question for the clinician. That's the part of the review that needs their judgment. The tool finds where to look.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built the review around the questions the team had to answer</button></h2>
+          <div class="collapse-body">
+            <p>Once the comparison worked, I built a reviewer interface so the team could work through a batch and start with the cases that needed attention. Their feedback helped me fix goals that looked missing because they had been categorized differently and cut down flags for edits that didn't need follow-up.</p>
+            <p>We pushed the tool to a production site, and the audit team uses it to review reports. When a case is flagged, the reviewer can go straight to the goal, see the older and newer versions, and decide if there's a question for the clinician. That's the part of the review that needs their judgment. The tool finds where to look.</p>
+          </div>
+        </section>
+
+        <section class="collapse-section outcome-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
+          <div class="collapse-body">
+            <p class="outcome-copy"><span class="stat">40</span> cases a month. Review went from <span class="stat">~90 minutes</span> per case to none when goals align, <span class="stat">~20 minutes</span> when flagged. Roughly <span class="stat">50+ hours</span> a month back to the audit team.</p>
+          </div>
+        </section>
 
         <div class="meta-list">
           <p><strong>What I built</strong> · HTML and PDF extraction, comparison rules, tests, and the reviewer interface.</p>
@@ -112,5 +132,6 @@
       </p>
     </footer>
     <script src="js/figures.js"></script>
+    <script src="js/collapse.js"></script>
   </body>
 </html>
