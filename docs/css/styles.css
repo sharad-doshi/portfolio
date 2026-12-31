@@ -23,6 +23,8 @@
   --rule: #3a3834;
   --rule-strong: #4a4742;
   --link: #eceae4;
+  --accent: #9db89a;
+  --bg-hover: #262522;
   --serif: "Instrument Serif", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --sans: "Inter", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
   --page: 72rem;
@@ -59,14 +61,16 @@ a {
   color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+  transition: color 200ms ease, text-underline-offset 200ms ease;
 }
 
 a:hover {
-  color: #fff;
+  color: var(--accent);
+  text-underline-offset: 0.28em;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--text-soft);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -112,7 +116,7 @@ a:focus-visible {
 }
 
 .site-header a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .hero {
@@ -135,18 +139,44 @@ a:focus-visible {
   line-height: 0.95;
 }
 
+.hero-title {
+  margin: 1.15rem 0 0;
+  color: var(--accent);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+}
+
 .lede {
-  max-width: 34rem;
-  margin: 1.6rem 0 0;
+  max-width: 38rem;
+  margin: 1.15rem 0 0;
   color: var(--text-soft);
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   line-height: 1.45;
 }
 
-.intro {
-  max-width: 38rem;
-  margin: 1rem 0 0;
-  color: var(--text-muted);
+.hero h1,
+.hero-title,
+.hero .lede {
+  animation: hero-fade-up 500ms ease both;
+}
+
+.hero-title {
+  animation-delay: 70ms;
+}
+
+.hero .lede {
+  animation-delay: 130ms;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hero-links,
@@ -182,22 +212,37 @@ a:focus-visible {
 }
 
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: 13.5rem 1fr;
   gap: 1.5rem 2.5rem;
-  padding: 2.1rem 0 2.3rem;
+  margin-inline: -0.8rem;
+  padding: 2.1rem 2.4rem 2.3rem 0.8rem;
   border-top: 1px solid var(--rule);
   color: inherit;
   text-decoration: none;
+  transition: background-color 200ms ease;
 }
 
 .project:last-child {
   border-bottom: 1px solid var(--rule);
 }
 
+.project:hover,
+.project:focus-visible {
+  background: var(--bg-hover);
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
 .project:hover h3,
-.project:hover .read-link {
-  color: #fff;
+.project:focus-visible h3 {
+  transform: translateX(4px);
+}
+
+.project:hover .read-link,
+.project:focus-visible .read-link {
+  color: var(--accent);
 }
 
 .project-meta {
@@ -206,11 +251,34 @@ a:focus-visible {
   font-size: 0.92rem;
 }
 
+.project-num {
+  color: var(--accent);
+}
+
 .project h3 {
   margin: 0;
   font-size: clamp(1.8rem, 3vw, 2.35rem);
   line-height: 1.15;
   color: var(--text);
+  transition: transform 200ms ease;
+}
+
+.project-arrow {
+  position: absolute;
+  top: 2.35rem;
+  right: 0.7rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.project:hover .project-arrow,
+.project:focus-visible .project-arrow {
+  opacity: 1;
+  transform: none;
 }
 
 .project p {
@@ -234,6 +302,11 @@ a:focus-visible {
   font-weight: 500;
 }
 
+.project-facts .project-outcome,
+.project-facts .project-outcome strong {
+  color: var(--accent);
+}
+
 .project .read-link {
   display: inline-block;
   margin-top: 1rem;
@@ -251,10 +324,13 @@ a:focus-visible {
 
 .about h2 {
   margin: 0 0 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--accent);
   font-family: var(--serif);
   font-size: clamp(2rem, 4vw, 2.6rem);
   font-weight: 400;
   line-height: 1.1;
+  width: min(100%, 8.5rem);
 }
 
 .about p {
@@ -377,6 +453,7 @@ a:focus-visible {
   padding: 1.1rem;
   border: 1px solid var(--rule);
   background: var(--bg-raised);
+  display: grid;
 }
 
 .figure-controls {
@@ -395,17 +472,43 @@ a:focus-visible {
   font: inherit;
   font-size: 0.92rem;
   cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
 .figure-controls button[aria-pressed="true"] {
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--bg);
 }
 
 .figure-controls button:focus-visible {
-  outline: 2px solid var(--text-soft);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+.figure-controls {
+  grid-column: 1;
+}
+
+.figure-states {
+  position: relative;
+  display: grid;
+}
+
+.figure-state {
+  grid-column: 1;
+  grid-row: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.figure-state[hidden] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .figure-pair {
@@ -459,7 +562,7 @@ a:focus-visible {
 
 .figure-callout {
   margin-top: 0.8rem;
-  border-left: 3px solid var(--text-soft);
+  border-left: 3px solid var(--accent);
   background: #262421;
 }
 
@@ -474,8 +577,8 @@ a:focus-visible {
   font-size: 0.82rem;
 }
 
-.case-figure [hidden] {
-  display: none !important;
+.figure-state[hidden] {
+  display: block !important;
 }
 
 .prose + .case-figure + .prose {
@@ -524,14 +627,35 @@ a:focus-visible {
   .project {
     grid-template-columns: 1fr;
     gap: 0.35rem;
-    padding: 1.6rem 0 1.8rem;
+    padding: 1.6rem 2.2rem 1.8rem 0.8rem;
   }
 
   .project-meta {
     margin: 0;
   }
 
+  .project-arrow {
+    top: 1.75rem;
+  }
+
   .case-nav {
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero h1,
+  .hero-title,
+  .hero .lede {
+    opacity: 1;
+    transform: none;
   }
 }
