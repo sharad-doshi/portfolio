@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Goal Comparison · Sharad Doshi</title>
     <meta name="description" content="I built a way to tell which clinical reports actually needed a closer look.">
     <meta property="og:title" content="Goal Comparison · Sharad Doshi">
@@ -106,7 +106,7 @@
         <section class="collapse-section outcome-section">
           <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
           <div class="collapse-body">
-            <p class="outcome-copy"><span class="stat">40</span> cases a month. Review went from <span class="stat">~90 minutes</span> per case to none when goals align, <span class="stat">~20 minutes</span> when flagged. Roughly <span class="stat">50+ hours</span> a month back to the audit team.</p>
+            <p class="outcome-copy"><span class="stat" data-count-to="40">40</span> cases a month. Review went from <span class="stat" data-count-to="90" data-count-prefix="~" data-count-suffix=" minutes">~90 minutes</span> per case to none when goals align, <span class="stat" data-count-to="20" data-count-prefix="~" data-count-suffix=" minutes">~20 minutes</span> when flagged. Roughly <span class="stat" data-count-to="50" data-count-suffix="+ hours">50+ hours</span> a month back to the audit team.</p>
           </div>
         </section>
 
@@ -132,6 +132,7 @@
       </p>
     </footer>
     <script src="js/figures.js"></script>
+    <script src="js/motion.js"></script>
     <script src="js/collapse.js"></script>
   </body>
 </html>

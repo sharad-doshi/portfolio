@@ -7,10 +7,21 @@ for (const figure of document.querySelectorAll(".case-figure")) {
     for (const item of controls) {
       const selected = item === control;
       item.setAttribute("aria-pressed", String(selected));
+      item.classList.remove("is-filling");
       const panel = figure.querySelector("#" + item.getAttribute("aria-controls"));
-      if (panel) panel.hidden = !selected;
+      if (!panel) continue;
+      panel.hidden = !selected;
+      if (selected) {
+        for (const step of panel.querySelectorAll(".figure-sheet, .figure-callout")) {
+          step.classList.add("is-lit");
+        }
+      }
     }
+    control.classList.add("is-filling");
   }
+
+  const active = controls.find((item) => item.getAttribute("aria-pressed") === "true");
+  active?.classList.add("is-filling");
 
   for (const control of controls) {
     control.addEventListener("click", () => showState(control));

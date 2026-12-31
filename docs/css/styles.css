@@ -40,10 +40,14 @@
 
 html {
   color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
@@ -139,6 +143,16 @@ a:focus-visible {
   line-height: 0.95;
 }
 
+.hero-letter {
+  display: inline-block;
+  animation: hero-letter-in 420ms ease both;
+  animation-delay: calc(var(--i) * 28ms);
+}
+
+.hero-space {
+  width: 0.28em;
+}
+
 .hero-title {
   margin: 1.15rem 0 0;
   color: var(--accent);
@@ -146,19 +160,26 @@ a:focus-visible {
   letter-spacing: 0.04em;
 }
 
-.hero h1,
 .hero-title {
   animation: hero-fade-up 500ms ease both;
-}
-
-.hero-title {
-  animation-delay: 70ms;
+  animation-delay: 280ms;
 }
 
 @keyframes hero-fade-up {
   from {
     opacity: 0;
     transform: translateY(0.55rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.28rem);
   }
   to {
     opacity: 1;
@@ -209,6 +230,30 @@ a:focus-visible {
   color: inherit;
   text-decoration: none;
   transition: background-color 200ms ease;
+  animation: row-in 520ms ease both;
+}
+
+.project:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.project:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.project:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.7rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .project:last-child {
@@ -334,45 +379,11 @@ a:focus-visible {
 }
 
 .user-count-value {
-  display: inline-flex;
-  align-items: flex-end;
-  color: var(--text);
+  color: var(--accent);
   font-family: var(--serif);
   font-size: clamp(2.2rem, 5vw, 3.1rem);
   line-height: 1;
   letter-spacing: -0.03em;
-}
-
-.digit {
-  display: inline-block;
-  height: 1em;
-  overflow: hidden;
-  color: var(--text);
-  transition: color 200ms ease;
-}
-
-.digit.is-changing {
-  color: var(--accent);
-}
-
-.digit-strip {
-  display: flex;
-  flex-direction: column;
-  transition: transform 520ms ease;
-}
-
-.digit.is-rolling .digit-strip {
-  transition-duration: 520ms;
-}
-
-.digit-strip span {
-  display: block;
-  height: 1em;
-}
-
-.digit-sep {
-  display: inline-block;
-  padding: 0 0.02em;
 }
 
 .user-count-label {
@@ -414,7 +425,9 @@ a:focus-visible {
 }
 
 .collapse-toggle {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -573,8 +586,9 @@ a:focus-visible {
 }
 
 .figure-controls button {
+  position: relative;
   min-height: 2.75rem;
-  padding: 0.5rem 0.85rem;
+  padding: 0.5rem 0.85rem 0.7rem;
   border: 1px solid var(--rule-strong);
   background: transparent;
   color: var(--text);
@@ -588,6 +602,27 @@ a:focus-visible {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--bg);
+}
+
+.figure-controls button.is-filling::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.32rem;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left center;
+  animation: underline-fill 420ms ease both;
+}
+
+@keyframes underline-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .figure-controls button:focus-visible {
@@ -609,7 +644,8 @@ a:focus-visible {
   grid-row: 1;
   opacity: 1;
   visibility: visible;
-  transition: opacity 200ms ease, visibility 200ms ease;
+  transform: none;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
 }
 
 .figure-state[hidden] {
@@ -618,6 +654,7 @@ a:focus-visible {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transform: translateX(0.7rem);
 }
 
 .figure-pair {
@@ -636,6 +673,25 @@ a:focus-visible {
 .figure-sheet {
   background: #2b2926;
   border: 1px solid var(--rule);
+}
+
+.has-motion .figure-sheet,
+.has-motion .figure-callout {
+  opacity: 0.38;
+  transition: opacity 280ms ease, border-color 280ms ease, background-color 280ms ease;
+}
+
+.figure-sheet.is-lit,
+.figure-callout.is-lit {
+  opacity: 1;
+}
+
+.figure-sheet.is-lit {
+  border-color: var(--accent);
+}
+
+.figure-callout.is-lit {
+  background: #2a2d28;
 }
 
 .figure-sheet h3,
@@ -707,13 +763,17 @@ a:focus-visible {
   color: var(--text-soft);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 860px), (max-height: 500px) {
   .site-header,
   .site-footer,
   .hero,
   .work,
   .case {
     width: min(calc(100% - 1.75rem), var(--page));
+  }
+
+  .site-header {
+    padding-top: max(1.2rem, env(safe-area-inset-top));
   }
 
   .case-figure {
@@ -724,8 +784,20 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  .figure-stage {
+    padding: 0.85rem;
+  }
+
+  .figure-controls button {
+    flex: 1 1 8.5rem;
+  }
+
   .hero {
-    padding: 3.4rem 0 2.2rem;
+    padding: 2.6rem 0 1.8rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 12vw, 3.6rem);
   }
 
   .about {
@@ -740,7 +812,8 @@ a:focus-visible {
   .project {
     grid-template-columns: 1fr;
     gap: 0.35rem;
-    padding: 1.6rem 2.2rem 1.8rem 0.8rem;
+    margin-inline: 0;
+    padding: 1.5rem 1.6rem 1.7rem 0;
   }
 
   .project-meta {
@@ -748,11 +821,48 @@ a:focus-visible {
   }
 
   .project-arrow {
-    top: 1.75rem;
+    top: 1.7rem;
+    right: 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .project:hover h3,
+  .project:focus-visible h3 {
+    transform: none;
+  }
+
+  .case {
+    padding: 2.2rem 0 3.4rem;
+  }
+
+  .prose .collapse-section h2,
+  .prose h2 {
+    margin-top: 2.3rem;
   }
 
   .case-nav {
     flex-direction: column;
+  }
+
+  .site-footer {
+    padding-bottom: max(2.4rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project:hover,
+  .project:focus-visible {
+    background: transparent;
+  }
+
+  .collapse-toggle {
+    cursor: default;
   }
 }
 
@@ -766,17 +876,24 @@ a:focus-visible {
   }
 
   .hero h1,
-  .hero-title {
+  .hero-title,
+  .hero-letter,
+  .project {
     opacity: 1;
+    transform: none;
+  }
+
+  .figure-sheet,
+  .figure-callout {
+    opacity: 1;
+  }
+
+  .figure-controls button.is-filling::after {
     transform: none;
   }
 
   .collapse-body {
     max-height: none !important;
     opacity: 1 !important;
-  }
-
-  .digit-strip {
-    transition: none;
   }
 }
