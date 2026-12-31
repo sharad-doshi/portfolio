@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Goal Comparison Tool · Sharad Doshi</title>
-    <meta name="description" content="Reviewers only spend time on cases that need a closer look.">
-    <meta property="og:title" content="Goal Comparison Tool · Sharad Doshi">
-    <meta property="og:description" content="Reviewers only spend time on cases that need a closer look.">
+    <title>Goal Comparison · Sharad Doshi</title>
+    <meta name="description" content="I built a way to tell which clinical reports actually needed a closer look.">
+    <meta property="og:title" content="Goal Comparison · Sharad Doshi">
+    <meta property="og:description" content="I built a way to tell which clinical reports actually needed a closer look.">
     <meta property="og:image" content="og.png">
     <meta property="og:type" content="article">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,47 +22,77 @@
     <main id="main" class="case">
       <header class="case-header">
         <p class="eyebrow">02 / Desktop application</p>
-        <h1>Goal Comparison Tool</h1>
-        <p class="deck">Reviewers only spend time on cases that need a closer look</p>
+        <h1>Goal Comparison</h1>
+        <p class="deck">I built a way to tell which clinical reports actually needed a closer look</p>
       </header>
 
       <div class="prose">
-        <p>Reviewing one client's goals across two clinical reports used to take about <strong>90 minutes</strong>. With the tool I built, cases where the goals aligned required <strong>no manual review</strong>. If the tool flagged a case, a reviewer spent <strong>about 20 minutes</strong> on it. That's about <strong>90 minutes saved per concordant case</strong> and <strong>70 minutes saved per flagged case</strong>.</p>
-
-        <div class="meta-list">
-          <p><strong>My role</strong> · Report extraction, comparison logic, Windows desktop app, and AppSheet review workflow</p>
-          <p><strong>Stack</strong> · Python, Tkinter, PDF parsing, PyInstaller, AppSheet</p>
-        </div>
-
-        <h2>What made the review take so long</h2>
-        <p>When a new progress report came in, a reviewer opened it next to the previous report and worked through the goals manually. They had to find the same goal in both files, check that each target sat under the right parent goal, and decide whether a wording change affected what the clinician was measuring. A missing goal could mean it had been dropped by mistake, mastered, or intentionally discontinued.</p>
-        <p>A bad extraction would make that work harder. If the tool missed a row in one report, an unchanged goal could show up as a discrepancy. I needed the reviewer to be able to see what the tool had pulled out and why it flagged a difference.</p>
-
-        <h2>I built extraction and comparison as separate steps</h2>
-        <p>I built an HTML-to-Excel converter and walked through its output with a clinical reviewer. That helped me turn judgments people made by eye into rules I could test. For example, a short-term target usually inherits the domain of its long-term goal, while a behavior-reduction goal may have no parent goal. I also built the local PDF parser so someone using the desktop app could start with the two reports they already had.</p>
-        <p>Once I had structured goal records, I could test the comparison logic separately. I added rules for changes to measurable criteria, mastered or discontinued goals, and targets that moved under a different parent. The default audit mode uses those rules to produce a scorecard and a goal-by-goal comparison. I packaged the app for Windows and wrote regression tests for parsing gaps and match cases we wanted to keep working.</p>
-
-        <h2>The review process shaped the product</h2>
-        <p>After running the desktop app with a colleague, I built an AppSheet view for people working through a batch. It grouped the comparisons into runs and let reviewers focus on higher-priority items. Their feedback helped me catch cases where a goal looked missing because it had been categorized differently, and refine when a change to a long-term goal was worth a second look.</p>
-        <p>That changed where reviewers started. If the goals carried forward, there was no manual review. If something needed attention, the reviewer could go straight to the flagged goal, see the comparison behind it, and decide whether to follow up with the clinician.</p>
-
-        <h2>What I delivered</h2>
-        <p>I built the local PDF parser, comparison logic, Windows desktop app, and AppSheet review workflow. Reviewers could start from the two reports they already had, see what the tool extracted, and spend their time on flagged cases. Concordant cases required no manual review. Flagged cases took about 20 minutes to review.</p>
+        <p>We were getting audited by payors, and our compliance team was spending hours reviewing reports. For each client, someone opened the previous report and the new one side by side and checked whether the child's treatment goals carried forward. That took about <strong>90 minutes per client</strong>, even when the two reports lined up.</p>
+        <p>I built a tool to do that first pass. <strong>Cases where the goals lined up needed no manual review. When the tool flagged a case, the team spent about 20 minutes reviewing it.</strong> That gave the compliance team about 90 minutes back on a case that lined up and about 70 minutes back on one that needed review.</p>
       </div>
 
-      <section class="walkthrough" aria-labelledby="gc-walkthrough">
-        <h2 id="gc-walkthrough">From two reports to a scorecard</h2>
-        <p class="walkthrough-note">Illustrative diagram, not a product screenshot.</p>
-        <div class="flow" role="img" aria-label="Two reports to extraction to matching to scorecard">
-          <div class="flow-step"><strong>Two reports</strong><span>Previous and current</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Extraction</strong><span>Local PDF parser</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Matching</strong><span>Goal-by-goal rules</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Scorecard</strong><span>Concordant or flagged</span></div>
+      <figure class="case-figure" id="goal-comparison" aria-labelledby="goal-heading">
+        <p class="figure-kicker">Goal Comparison</p>
+        <h2 id="goal-heading">One small wording change can be worth a closer look</h2>
+        <div class="figure-stage">
+          <div class="figure-controls" role="group" aria-label="Compare two report examples">
+            <button type="button" aria-pressed="false" aria-controls="goal-match">Goals align</button>
+            <button type="button" aria-pressed="true" aria-controls="goal-change">Goal changed</button>
+          </div>
+          <div id="goal-match" class="figure-state" hidden>
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Previous report</h3>
+                <p>Asks for help <mark>independently</mark> in four out of five opportunities.</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>New report</h3>
+                <p>Asks for help <mark>independently</mark> in four out of five opportunities.</p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>Review result</h3>
+              <p>The goal carries forward. <strong>No manual review</strong> for an aligned case.</p>
+            </section>
+          </div>
+          <div id="goal-change" class="figure-state">
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Previous report</h3>
+                <p>Asks for help <mark>independently</mark> in four out of five opportunities.</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>New report</h3>
+                <p>Asks for help <mark>with a prompt</mark> in four out of five opportunities.</p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>Flagged for review</h3>
+              <p>Did the expected level of support change on purpose? The reviewer can start from this question. <strong>About 20 minutes</strong> for a flagged case, down from about 90 minutes per client review.</p>
+            </section>
+          </div>
         </div>
-      </section>
+        <figcaption>Fictional report excerpts. The timing applies to the full client review.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>What made the review hard</h2>
+        <p>Say a child's goal is to ask for help. One report might say the child asks for help independently, and the next might say they do it with a prompt. A few words changed, but so did what's being measured. A goal might also disappear because the child mastered it, because the clinician decided to stop working on it, or because it was left out of the report.</p>
+        <p>Those are different situations. The compliance team needed to see what changed and decide whether to ask the clinician about it. Getting to that point meant digging through tables in two reports and figuring out which goals and smaller targets belonged together.</p>
+
+        <h2>I built the parser and tested it with a reviewer</h2>
+        <p>I started by building an HTML-to-Excel converter so I could sit down with a clinical reviewer and go through what it pulled out. That helped me see how they read the reports. A smaller target usually belongs under a broader goal, for example, but some goals stand on their own. If the parser missed a row or put a target under the wrong heading, the tool could send the team looking for a problem that wasn't there.</p>
+        <p>I also built the local PDF parser so reviewers could start with the files they already had. I kept extraction and comparison separate so I could tell whether a bad result came from reading the report or matching the goals. I wrote rules for changes to what's measured and for goals marked mastered or discontinued, then added tests for examples that had tripped it up.</p>
+
+        <h2>I built the review around the questions the team had to answer</h2>
+        <p>Once the comparison worked, I built a reviewer interface so the team could work through a batch and start with the cases that needed attention. Their feedback helped me fix goals that looked missing because they had been categorized differently and cut down flags for edits that didn't need follow-up.</p>
+        <p>We pushed the tool to a production site, and the audit team uses it to review reports. When a case is flagged, the reviewer can go straight to the goal, see the older and newer versions, and decide if there's a question for the clinician. That's the part of the review that needs their judgment. The tool finds where to look.</p>
+
+        <div class="meta-list">
+          <p><strong>What I built</strong> · HTML and PDF extraction, comparison rules, tests, and the reviewer interface.</p>
+          <p><strong>Stack</strong> · Python, local PDF parsing</p>
+        </div>
+      </div>
 
       <nav class="case-nav" aria-label="Case study">
         <a href="knowledge-hub.html">Previous: Knowledge Hub</a>
@@ -79,5 +109,6 @@
         <a href="resume.pdf">Resume</a>
       </p>
     </footer>
+    <script src="js/figures.js"></script>
   </body>
 </html>

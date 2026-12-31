@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lesson Planning Tool · Sharad Doshi</title>
-    <meta name="description" content="Helping curriculum leads get from a learning objective to a lesson they could teach.">
+    <meta name="description" content="I built a tool to help clinicians turn what they know into a lesson someone else can teach.">
     <meta property="og:title" content="Lesson Planning Tool · Sharad Doshi">
-    <meta property="og:description" content="Helping curriculum leads get from a learning objective to a lesson they could teach.">
+    <meta property="og:description" content="I built a tool to help clinicians turn what they know into a lesson someone else can teach.">
     <meta property="og:image" content="og.png">
     <meta property="og:type" content="article">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,49 +23,78 @@
       <header class="case-header">
         <p class="eyebrow">03 / Web app &amp; generation pipeline</p>
         <h1>Lesson Planning Tool</h1>
-        <p class="deck">Helping curriculum leads get from a learning objective to a lesson they could teach</p>
+        <p class="deck">I built a tool to help clinicians turn what they know into a lesson someone else can teach</p>
       </header>
 
       <div class="prose">
-        <p>I built a tool to help lesson owners turn approved training materials into a draft outline they could review and revise. We were redesigning clinician training across behavior analysis, speech-language pathology, and occupational therapy, and the team already had a lot of material worth reusing.</p>
+        <p>We were rebuilding training for new clinicians at Soar. We had a map of what people needed to learn, and we had years of training decks, handbooks, and transcripts to pull from. The work was getting from those materials to a lesson someone could actually teach. For each topic, a clinician had to decide what to explain first, what example to use, and where to give a new hire a chance to practice.</p>
+        <p>I built a tool that gave the person writing the lesson a first draft based on the curriculum and the materials we'd approved. They could then spend their time on the parts that needed their judgment, like whether an example would make sense to someone new.</p>
 
-        <div class="meta-list">
-          <p><strong>My role</strong> · Prototype, source ingestion and retrieval, outline generation, and lesson-owner review app</p>
-          <p><strong>Stack</strong> · Python, Streamlit, OpenAI, MySQL, Railway</p>
-        </div>
+        <h2>We started with one lesson</h2>
+        <p>We picked an introductory lesson on child development to test the idea. I worked with the curriculum leads to figure out what we'd need from the clinician writing it. The learning objectives were a starting point. We also wanted to know what they'd make sure to cover, which example they'd use, and where a new clinician might get stuck. One idea was to have the clinician talk through those questions in a short voice note and use that as input for the outline.</p>
+        <p>I built the first version in Cursor. We picked a few strong lessons to show what good looked like and used approved training materials for the content itself. I set up the tool to pull relevant material for the specific lesson, using its audience, objectives, length, and must-cover points. That made the draft specific enough for someone to react to and revise.</p>
 
-        <h2>The curriculum map was only the starting point</h2>
-        <p>A learning objective tells you what someone should know by the end of a lesson. It leaves the author to work out how to teach it. Which example should come first? What should the clinician practice? Which point does the lesson have to cover, even if time is tight?</p>
-        <p>We had prior decks, transcripts, and handbooks that could help answer those questions, but authors still had to pull the right pieces together. A generic draft could read well and still miss what the lesson was supposed to teach or speak to the wrong audience.</p>
-
-        <h2>We started with one lesson and a few strong examples</h2>
-        <p>We chose an introductory child-development lesson for the first test. I built the initial workspace in Cursor and worked with curriculum leads to decide what source material to use and what questions to ask the subject-matter expert.</p>
-        <p>We picked a few strong prior trainings as references. The archive was useful, but its contents varied in quality and relevance to a given lesson. I carried that decision into the retrieval pipeline. The lesson request specifies the audience, length, objectives, and must-cover points, and the tool pulls approved material that fits that request.</p>
-
-        <h2>I built the app around what happens after the first draft</h2>
-        <p>I turned the workflow into a Streamlit app. A lesson owner could pick a lesson from the curriculum, start with its objectives, and generate an outline. The draft included the teaching sequence, key points, examples, and places to pause or practice. A coverage check looked for the requested concepts in the text. The author decided whether the lesson taught them well.</p>
-        <p>The owner could give feedback, generate a revision, and accept or reject it. I kept the prior draft and added history and status tracking so people could pick up where they left off and admins could see what was ready. I compared drafts with strong outlines to refine the amount of detail and keep the language aimed at clinicians.</p>
-
-        <h2>What I delivered</h2>
-        <p>I built the curriculum catalog, source-to-outline pipeline, and review app. Lesson owners had a structured draft to work from and a place to revise it before handing it off for slides. The sample outputs show what that meant in practice: clear objectives, a sequence an instructor could follow, prompts for practice, and a record of which sources were used.</p>
+        <h2>I built a place to review and revise the draft</h2>
+        <p>I turned that first version into an app where someone could pick a lesson from the curriculum, start with its objectives, and generate an outline. The draft gave them a teaching sequence, examples, and places to pause or practice. The tool could check whether the outline mentioned the required points. The person writing the lesson still decided whether it explained those points well.</p>
+        <p>When an author gave feedback, the app produced a new draft and kept the earlier one so they could compare the two and decide whether to accept the change. I added a history of revisions and a way to see which lessons were ready to hand off. I also compared generated drafts with strong existing outlines and used that to adjust how much detail the tool gave a clinician.</p>
       </div>
 
-      <section class="walkthrough" aria-labelledby="lp-walkthrough">
-        <h2 id="lp-walkthrough">From source material to a reviewed revision</h2>
-        <p class="walkthrough-note">Illustrative diagram, not a product screenshot.</p>
-        <div class="flow" role="img" aria-label="Source to outline to clinician review to revision">
-          <div class="flow-step"><strong>Source</strong><span>Approved materials</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Outline</strong><span>Draft from the brief</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Clinician review</strong><span>Feedback on the draft</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Revision</strong><span>Accept or reject</span></div>
+      <figure class="case-figure" id="lesson-planning" aria-labelledby="lesson-heading">
+        <p class="figure-kicker">Lesson Planning</p>
+        <h2 id="lesson-heading">What a lesson owner changes after the first draft</h2>
+        <div class="figure-stage">
+          <div class="figure-controls" role="group" aria-label="Compare the first draft and revision">
+            <button type="button" aria-pressed="false" aria-controls="lesson-first">First draft</button>
+            <button type="button" aria-pressed="true" aria-controls="lesson-revision">After feedback</button>
+          </div>
+          <div id="lesson-first" class="figure-state" hidden>
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Lesson brief</h3>
+                <p>By the end, a new hire can give a clear handoff for an unfinished task.</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>Draft outline</h3>
+                <p>Describe the open task, name the next owner, and explain what to do next.</p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>Author feedback</h3>
+              <p>Give the new hire a handoff they can practice saying before the discussion.</p>
+            </section>
+          </div>
+          <div id="lesson-revision" class="figure-state">
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Author feedback</h3>
+                <p>Give the new hire a handoff they can practice saying before the discussion.</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>Revised outline</h3>
+                <p><mark>Pair practice:</mark> “The room checklist is started. Jordan, can you finish the supplies check before the next shift?”</p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>Before handoff</h3>
+              <p>The lesson owner compares the two versions and decides whether the revised outline is ready for slides.</p>
+            </section>
+          </div>
         </div>
-      </section>
+        <figcaption>Fictional training example. The draft and revision are written for this walkthrough.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>What the team got out of it</h2>
+        <p>The tool gave the training team a way to go from a curriculum objective to an outline a clinician could review and hand off for slides. The sample outlines show what that looked like: a clear set of objectives, points in the order you'd teach them, examples and practice prompts, and a list of what the draft drew from. The clinician could focus their feedback on what a new hire needed to learn and leave the next person with a draft they could work from.</p>
+
+        <div class="meta-list">
+          <p><strong>What I built</strong> · The curriculum picker, source retrieval, outline generation, and the app for feedback and revisions.</p>
+          <p><strong>Stack</strong> · Python, Streamlit, OpenAI, MySQL, Railway</p>
+        </div>
+      </div>
 
       <nav class="case-nav" aria-label="Case study">
-        <a href="goal-comparison.html">Previous: Goal Comparison Tool</a>
+        <a href="goal-comparison.html">Previous: Goal Comparison</a>
         <a href="knowledge-hub.html">Next: Knowledge Hub</a>
       </nav>
     </main>
@@ -79,5 +108,6 @@
         <a href="resume.pdf">Resume</a>
       </p>
     </footer>
+    <script src="js/figures.js"></script>
   </body>
 </html>

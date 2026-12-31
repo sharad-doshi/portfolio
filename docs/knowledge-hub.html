@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Knowledge Hub · Sharad Doshi</title>
-    <meta name="description" content="A staff handbook people could actually find answers in.">
+    <meta name="description" content="I built one place for staff to find the guidance that applied to them.">
     <meta property="og:title" content="Knowledge Hub · Sharad Doshi">
-    <meta property="og:description" content="A staff handbook people could actually find answers in.">
+    <meta property="og:description" content="I built one place for staff to find the guidance that applied to them.">
     <meta property="og:image" content="og.png">
     <meta property="og:type" content="article">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,50 +23,84 @@
       <header class="case-header">
         <p class="eyebrow">01 / Internal web app</p>
         <h1>Knowledge Hub</h1>
-        <p class="deck">A staff handbook people could actually find answers in</p>
+        <p class="deck">I built one place for staff to find the guidance that applied to them</p>
       </header>
 
       <div class="prose">
-        <p>I built a searchable handbook for staff at Soar. The company kept its original handbooks in Google Docs and shared guidance through the intranet. If someone had a question, they could find two documents that seemed to answer it and still have to ask a colleague which one to follow.</p>
+        <p>At Soar, the original staff handbooks lived in Google Docs, and guidance was shared through the intranet. Staff included clinicians, technicians, and operations teams working across locations. A person looking up how to handle a handoff or who to contact could find two similar documents and still need to ask a colleague which one to follow.</p>
+        <p>I built a searchable handbook so staff could start with the question they had and handbook owners could manage what showed up in the reader.</p>
 
         <div class="meta-list">
-          <p><strong>My role</strong> · Full-stack development, deployment setup, and technical evaluation</p>
+          <p><strong>My role</strong> · I built the reader, API, search, sync jobs, and admin tools, and set up CI and deployment.</p>
           <p><strong>Stack</strong> · React, TypeScript, Express, tRPC, MySQL, Notion API, Railway</p>
-          <p><strong>Status</strong> · [TODO shipped/pilot]</p>
         </div>
 
-        <h2>Why I built it</h2>
-        <p>The same setup was hard on the people maintaining the handbooks. If a process changed, they had to find every place it was documented and check whether the differences across teams or regions were intentional. A handbook review found inconsistencies that had made it through an earlier round of updates.</p>
-        <p>I wanted to make two things easier. Staff needed one place to look for guidance that applied to them. Handbook owners needed to update the source without also maintaining a separate site and navigation tree.</p>
+        <h2>Staff needed to find an answer inside the handbook</h2>
+        <p>The handbooks were useful, but the unit staff needed was often one answer in the middle of a long document. The title of a document also couldn't tell someone whether the guidance applied to their location or role. If the answer was unclear, someone else on the team had to interpret it for them. Meanwhile, when a process changed, handbook owners had to find the places it was described and decide whether differences were intentional. An internal review had already found inconsistencies that made it through an earlier update cycle.</p>
+        <p>That gave me two problems to solve. The reading experience needed to be easy enough for someone who didn't know how the documents were organized. The update process needed to be understandable to whoever was responsible for keeping the guidance current.</p>
 
-        <h2>How I built the reader</h2>
-        <p>I used Notion as the editing surface for the hub and synced its content into MySQL. That gave me a way to build the reader around handbooks, sections, and pages instead of asking staff to learn the underlying document structure.</p>
-        <p>I built the React interface and the API, then used metadata to decide where pages showed up. I also tested the same role and region rules in browse and search so the two experiences would agree. When a search came back empty, I logged it so a handbook owner could look into whether the wording was off or the guidance was missing.</p>
-
-        <h2>The sync needed its own workflow</h2>
-        <p>Some Notion pages took long enough to fetch that the request would time out. I moved workspace and single-page refreshes into background jobs. An admin could start a sync, check its status, and see what happened. If one page needed attention, they could refresh that page on its own. I set up CI and documented how to deploy and troubleshoot the app.</p>
-
-        <h2>What I delivered</h2>
-        <p>I built the reader, navigation, search, and admin sync. The build gave Clinical Enterprise and the technical team something concrete to work from when they were deciding how to organize staff guidance longer term. One question it helped clarify was whether to keep whole handbook pages as the basic unit or break guidance into smaller pieces that could be reused across handbooks and search.</p>
+        <h2>I separated the reading experience from the editing experience</h2>
+        <p>I used Notion as the editing surface for the hub and synced the content into MySQL. From there I built a reader organized by handbook, section, and page, so the way staff navigated didn't have to follow the location of the source file. I used metadata to organize content and tested the same role and region filters in both browse and search. I also added a view of searches that returned nothing. That gave an admin a way to see which questions the hub wasn't answering and check whether the issue was a missing page or simply different wording.</p>
+        <p>We tested the reading experience with sample content while the team worked through connecting real handbook materials. That let us evaluate how the product would work before making a broader decision about content and access.</p>
       </div>
 
-      <section class="walkthrough" aria-labelledby="kh-walkthrough">
-        <h2 id="kh-walkthrough">From Notion edit to search</h2>
-        <p class="walkthrough-note">Illustrative diagram, not a product screenshot.</p>
-        <div class="flow" role="img" aria-label="Notion to sync job to MySQL to search">
-          <div class="flow-step"><strong>Notion</strong><span>Handbook edit</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Sync job</strong><span>Workspace or single page</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>MySQL</strong><span>Handbook store</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><strong>Search</strong><span>Staff reader</span></div>
+      <figure class="case-figure" id="knowledge-hub" aria-labelledby="hub-heading">
+        <p class="figure-kicker">Knowledge Hub</p>
+        <h2 id="hub-heading">How a handbook update gets back to staff</h2>
+        <div class="figure-stage">
+          <div class="figure-controls" role="group" aria-label="View a handbook update from either role">
+            <button type="button" aria-pressed="true" aria-controls="hub-reader">Staff view</button>
+            <button type="button" aria-pressed="false" aria-controls="hub-admin">Handbook owner view</button>
+          </div>
+          <div id="hub-reader" class="figure-state">
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Staff search</h3>
+                <p>Who should I tell when I hand off an open task?</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>Handbook result</h3>
+                <p><mark>Shift handoff</mark> · Operations Handbook</p>
+                <p class="note">Open the section to see who owns the next step.</p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>What the reader gets</h3>
+              <p>A direct route to the relevant section of the handbook.</p>
+            </section>
+          </div>
+          <div id="hub-admin" class="figure-state" hidden>
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Source page</h3>
+                <p>Update the Shift handoff page in Notion.</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>Refresh status</h3>
+                <p><mark>Single-page refresh complete</mark></p>
+                <p class="note">Check the refreshed page in the hub.</p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>What the owner can verify</h3>
+              <p>The changed page refreshed successfully without a full workspace sync.</p>
+            </section>
+          </div>
         </div>
-      </section>
+        <figcaption>Fictional handbook example from the two sides of the workflow. The hub is in production and still in pilot.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>I built a refresh process an admin could troubleshoot</h2>
+        <p>Some pages took long enough to fetch that the request hit a timeout. I moved the refresh work into background jobs so an admin could start a sync, see whether it finished, and troubleshoot a failure. I also built a single-page refresh for cases where only one page needed to change. I documented how to deploy and troubleshoot the app so the setup was usable beyond my own machine.</p>
+
+        <h2>What the build made possible</h2>
+        <p>We pushed Knowledge Hub to a production site, and it's still in pilot. Someone maintaining the hub can edit a source page, check that the update landed, and find the refreshed guidance through search. They can also see what people searched for without finding an answer. The pilot gives Clinical Enterprise and engineering a way to evaluate how to organize guidance longer term, including whether to use whole handbook pages or smaller sections that can be reused across them.</p>
+      </div>
 
       <nav class="case-nav" aria-label="Case study">
         <a href="index.html#work">Back to selected work</a>
-        <a href="goal-comparison.html">Next: Goal Comparison Tool</a>
+        <a href="goal-comparison.html">Next: Goal Comparison</a>
       </nav>
     </main>
 
@@ -79,5 +113,6 @@
         <a href="resume.pdf">Resume</a>
       </p>
     </footer>
+    <script src="js/figures.js"></script>
   </body>
 </html>
