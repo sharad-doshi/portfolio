@@ -371,6 +371,10 @@ a:focus-visible {
   color: var(--text-soft);
 }
 
+.about p + p {
+  margin-top: 0.85rem;
+}
+
 .about .user-count {
   display: flex;
   align-items: baseline;
@@ -681,6 +685,8 @@ a:focus-visible {
   transition: opacity 280ms ease, border-color 280ms ease, background-color 280ms ease;
 }
 
+.has-motion .figure-sheet.is-lit,
+.has-motion .figure-callout.is-lit,
 .figure-sheet.is-lit,
 .figure-callout.is-lit {
   opacity: 1;
@@ -742,6 +748,35 @@ a:focus-visible {
   font-size: 0.82rem;
 }
 
+.rule-table {
+  width: min(100%, var(--wide));
+  margin: 2.2rem 0 0;
+  border-collapse: collapse;
+}
+
+.rule-table caption {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.rule-table th,
+.rule-table td {
+  padding: 0.75rem 0.8rem 0.75rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.rule-table th {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
 .figure-state[hidden] {
   display: block !important;
 }
@@ -782,6 +817,34 @@ a:focus-visible {
 
   .figure-pair {
     grid-template-columns: 1fr;
+  }
+
+  .rule-table,
+  .rule-table caption,
+  .rule-table tbody,
+  .rule-table tr,
+  .rule-table th,
+  .rule-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .rule-table thead {
+    display: none;
+  }
+
+  .rule-table tr {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rule-table td {
+    padding: 0.2rem 0;
+    border-top: 0;
+  }
+
+  .rule-table td:first-child {
+    color: var(--text);
   }
 
   .figure-stage {

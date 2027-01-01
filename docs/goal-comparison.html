@@ -24,17 +24,62 @@
         <p class="eyebrow"><span class="project-num">02</span> / Internal tool</p>
         <h1>Goal Comparison</h1>
         <p class="deck">I built a way to tell which clinical reports actually needed a closer look</p>
-        <p class="tldr"><strong>TLDR</strong> · I built a first pass that tells the audit team which reports need a closer look. Cases that line up need no manual review. Flagged cases take about 20 minutes, down from about 90.</p>
       </header>
 
       <div class="prose">
-        <p>We were getting audited by payors, and our compliance team was spending hours reviewing reports. For each client, someone opened the previous report and the new one side by side and checked whether the child's treatment goals carried forward. That took about <strong>90 minutes per client</strong>, even when the two reports lined up.</p>
-        <p>I built a tool to do that first pass. <strong>Cases where the goals lined up needed no manual review. When the tool flagged a case, the team spent about 20 minutes reviewing it.</strong> That gave the compliance team about 90 minutes back on a case that lined up and about 70 minutes back on one that needed review.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">The problem</button></h2>
+          <div class="collapse-body">
+            <p>We were getting audited by payors, and our compliance team was spending about <strong>90 minutes per client</strong> checking whether treatment goals carried forward from one report to the next. Even a small wording change could matter. If a child was previously expected to ask for help independently and the new report said “with a prompt,” the reviewer had to work out whether the expectation had changed on purpose.</p>
+            <p>For each client, someone opened the previous report and the new one side by side. A goal might also disappear because the child mastered it, because the clinician decided to stop working on it, or because it was left out of the report. Those are different situations. The compliance team needed to see what changed and decide whether to ask the clinician about it. Getting to that point meant digging through tables in two reports and figuring out which goals and smaller targets belonged together.</p>
+          </div>
+        </section>
+
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What I built and why</button></h2>
+          <div class="collapse-body">
+            <p>We tried pulling goals straight from our electronic health record. Getting a reliable pull was harder than we expected, and the spreadsheet from an existing converter didn’t match what we saw in the report. I built my own converter and a local PDF parser so we could check the extracted goals against the reports the audit team actually read. Then I built the comparison rules and a reviewer interface that showed people where to look.</p>
+            <p>That was the turning point for me. If we got a goal or its status wrong at the extraction step, the comparison could tell a reviewer that something had changed when it hadn’t. I sat down with a clinical reviewer to check the converter against a report. A smaller target usually belongs under a broader goal, but some goals stand on their own. Those were things the reviewer could tell by reading the report that I needed to make explicit in the parser.</p>
+            <p>I kept extraction and comparison separate so I could tell whether a bad result came from reading the report or matching the goals. I wrote rules for changes to what’s measured and for goals marked mastered or discontinued. Once the comparison worked, the reviewer interface let the team work through a batch and start with the cases that needed attention.</p>
+          </div>
+        </section>
+      </div>
+
+      <figure class="case-figure" id="goal-extraction" aria-labelledby="extract-heading">
+        <p class="figure-kicker">Goal Comparison</p>
+        <h2 id="extract-heading">Report excerpt to extracted rows</h2>
+        <div class="figure-stage">
+          <div class="figure-pair">
+            <section class="figure-sheet">
+              <h3>Report excerpt</h3>
+              <p>Goal: <mark>Ask for help</mark></p>
+              <p>Target: Ask for help during a group activity</p>
+              <p class="note"><mark>Ask for help</mark> is the parent of the smaller target.</p>
+            </section>
+            <section class="figure-sheet">
+              <h3>Extracted rows</h3>
+              <p>Goal · <mark>Ask for help</mark></p>
+              <p>Target · Ask for help during a group activity</p>
+              <p class="note">Parent · <mark>Ask for help</mark></p>
+            </section>
+          </div>
+        </div>
+        <figcaption>Fictional example. Before comparing reports, I checked that the extracted targets still belonged to the right goals.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">How we tested it</button></h2>
+          <div class="collapse-body">
+            <p>A clinical reviewer and I checked the extracted rows against the original report. We counted mastered goals and checked whether smaller targets appeared under the right goal. For the comparison itself, reviewer feedback helped me find cases where a goal looked missing because the reports grouped it differently. I refined the rules and added regression tests for known failures. We leaned toward flagging an uncertain case because a missed change could go by without anyone opening the report. I don’t have a measured accuracy rate to report.</p>
+            <p>I tested extraction and comparison separately. A goal the parser missed could look exactly like a goal the clinician had left out. For comparison, a goal can look different because the wording changed, or because the clinician changed what they were measuring. Those should get different treatment. I also added regression tests for parsing gaps and goals marked discontinued or on hold. An extra flag costs review time. The reviewer still decides what to follow up on.</p>
+          </div>
+        </section>
       </div>
 
       <figure class="case-figure" id="goal-comparison" aria-labelledby="goal-heading">
         <p class="figure-kicker">Goal Comparison</p>
-        <h2 id="goal-heading">One small wording change can be worth a closer look</h2>
+        <h2 id="goal-heading">Reviewer walkthrough</h2>
         <div class="figure-stage">
           <div class="figure-controls" role="group" aria-label="Compare two report examples">
             <button type="button" aria-pressed="false" aria-controls="goal-match">Goals align</button>
@@ -54,7 +99,7 @@
             </div>
             <section class="figure-callout">
               <h3>Review result</h3>
-              <p>The goal carries forward. <strong>No manual review</strong> for an aligned case.</p>
+              <p>The goal carries forward. <strong>No manual review</strong> for an aligned case. Timing is for the full client review.</p>
             </section>
           </div>
           <div id="goal-change" class="figure-state">
@@ -70,43 +115,55 @@
             </div>
             <section class="figure-callout">
               <h3>Flagged for review</h3>
-              <p>Did the expected level of support change on purpose? The reviewer can start from this question. <strong>About 20 minutes</strong> for a flagged case, down from about 90 minutes per client review.</p>
+              <p>Did the expected level of support change on purpose? The reviewer can start from this question. <strong>About 20 minutes</strong> for the full client review when a case is flagged, down from about 90 minutes.</p>
             </section>
           </div>
           </div>
         </div>
-        <figcaption>Fictional report excerpts. The timing applies to the full client review.</figcaption>
+        <figcaption>Fictional report excerpts. The timing applies to the full client review, not the time to read this single row.</figcaption>
       </figure>
 
       <div class="prose">
-        <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What made the review hard</button></h2>
-          <div class="collapse-body">
-            <p>Say a child's goal is to ask for help. One report might say the child asks for help independently, and the next might say they do it with a prompt. A few words changed, but so did what's being measured. A goal might also disappear because the child mastered it, because the clinician decided to stop working on it, or because it was left out of the report.</p>
-            <p>Those are different situations. The compliance team needed to see what changed and decide whether to ask the clinician about it. Getting to that point meant digging through tables in two reports and figuring out which goals and smaller targets belonged together.</p>
-          </div>
-        </section>
+        <table class="rule-table">
+          <caption>Fictional examples of what the rules checked, not results from a test dataset.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Example</th>
+              <th scope="col">What changed</th>
+              <th scope="col">What the rule checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wording edit</td>
+              <td>The goal still measures independent help, with different phrasing.</td>
+              <td>Same criterion. No follow-up for the wording change alone.</td>
+            </tr>
+            <tr>
+              <td>Changed criterion</td>
+              <td>The new report says the child asks for help with a prompt.</td>
+              <td>The expected level of support changed. Flag for review.</td>
+            </tr>
+            <tr>
+              <td>Documented discontinued goal</td>
+              <td>The goal is marked discontinued in the new report.</td>
+              <td>The disappearance is documented. Treat it separately from a missing goal.</td>
+            </tr>
+          </tbody>
+        </table>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built the parser and tested it with a reviewer</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What changed</button></h2>
           <div class="collapse-body">
-            <p>I started by building an HTML-to-Excel converter so I could sit down with a clinical reviewer and go through what it pulled out. That helped me see how they read the reports. A smaller target usually belongs under a broader goal, for example, but some goals stand on their own. If the parser missed a row or put a target under the wrong heading, the tool could send the team looking for a problem that wasn't there.</p>
-            <p>I also built the local PDF parser so reviewers could start with the files they already had. I kept extraction and comparison separate so I could tell whether a bad result came from reading the report or matching the goals. I wrote rules for changes to what's measured and for goals marked mastered or discontinued, then added tests for examples that had tripped it up.</p>
-          </div>
-        </section>
-
-        <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built the review around the questions the team had to answer</button></h2>
-          <div class="collapse-body">
-            <p>Once the comparison worked, I built a reviewer interface so the team could work through a batch and start with the cases that needed attention. Their feedback helped me fix goals that looked missing because they had been categorized differently and cut down flags for edits that didn't need follow-up.</p>
-            <p>We pushed the tool to a production site, and the audit team uses it to review reports. When a case is flagged, the reviewer can go straight to the goal, see the older and newer versions, and decide if there's a question for the clinician. That's the part of the review that needs their judgment. The tool finds where to look.</p>
+            <p>We pushed the tool to production, and the audit team uses it to review reports. Cases where the goals line up need no manual review. Flagged cases take about 20 minutes, and the reviewer can start with the specific goal and decide whether to follow up.</p>
+            <p>When a case is flagged, the reviewer can see the older and newer versions and decide if there’s a question for the clinician. That’s the part of the review that needs their judgment. The tool finds where to look.</p>
           </div>
         </section>
 
         <section class="collapse-section outcome-section">
           <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
           <div class="collapse-body">
-            <p class="outcome-copy"><span class="stat" data-count-to="40">40</span> cases a month. Review went from <span class="stat" data-count-to="90" data-count-prefix="~" data-count-suffix=" minutes">~90 minutes</span> per case to none when goals align, <span class="stat" data-count-to="20" data-count-prefix="~" data-count-suffix=" minutes">~20 minutes</span> when flagged. Roughly <span class="stat" data-count-to="50" data-count-suffix="+ hours">50+ hours</span> a month back to the audit team.</p>
+            <p class="outcome-copy">The audit team reviews <span class="stat" data-count-to="40">40</span> cases a month. A complete client review took about <span class="stat" data-count-to="90" data-count-suffix=" minutes">90 minutes</span> before. Aligned cases need no manual review. Flagged cases take about <span class="stat" data-count-to="20" data-count-suffix=" minutes">20 minutes</span> for the full client review. That returned roughly <span class="stat" data-count-to="50" data-count-suffix="+ hours">50+ hours</span> a month back to the audit team.</p>
           </div>
         </section>
 

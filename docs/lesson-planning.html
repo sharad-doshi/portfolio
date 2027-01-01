@@ -24,88 +24,96 @@
         <p class="eyebrow"><span class="project-num">03</span> / Web app &amp; generation pipeline</p>
         <h1>Lesson Planning Tool</h1>
         <p class="deck">I built a tool to help clinicians turn what they know into a lesson someone else can teach</p>
-        <p class="tldr"><strong>TLDR</strong> · I built a tool that gives a clinician a first draft, then keeps them in the review and revision loop. 131 lessons went from 30-45 minutes to 10-20.</p>
       </header>
 
       <div class="prose">
-        <p>We were rebuilding training for new clinicians at Soar. We had a map of what people needed to learn, and we had years of training decks, handbooks, and transcripts to pull from. The work was getting from those materials to a lesson someone could actually teach. For each topic, a clinician had to decide what to explain first, what example to use, and where to give a new hire a chance to practice.</p>
-        <p>I built a tool that gave the person writing the lesson a first draft based on the curriculum and the materials we'd approved. They could then spend their time on the parts that needed their judgment, like whether an example would make sense to someone new.</p>
-
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">We started with one lesson</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">The problem</button></h2>
           <div class="collapse-body">
-            <p>We picked an introductory lesson on child development to test the idea. I worked with the curriculum leads to figure out what we'd need from the clinician writing it. The learning objectives were a starting point. We also wanted to know what they'd make sure to cover, which example they'd use, and where a new clinician might get stuck. One idea was to have the clinician talk through those questions in a short voice note and use that as input for the outline.</p>
-            <p>I built the first version in Cursor. We picked a few strong lessons to show what good looked like and used approved training materials for the content itself. I set up the tool to pull relevant material for the specific lesson, using its audience, objectives, length, and must-cover points. That made the draft specific enough for someone to react to and revise.</p>
+            <p>We were rebuilding training for new clinicians. The curriculum map said what people needed to learn, but a clinician still had to pull from old decks, handbooks, and transcripts and decide what to explain first, which examples to use, and what a new hire should practice. That was work they had to fit around their other responsibilities.</p>
           </div>
         </section>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built a place to review and revise the draft</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What I built and why</button></h2>
           <div class="collapse-body">
-            <p>I turned that first version into an app where someone could pick a lesson from the curriculum, start with its objectives, and generate an outline. The draft gave them a teaching sequence, examples, and places to pause or practice. The tool could check whether the outline mentioned the required points. The person writing the lesson still decided whether it explained those points well.</p>
-            <p>When an author gave feedback, the app produced a new draft and kept the earlier one so they could compare the two and decide whether to accept the change. I added a history of revisions and a way to see which lessons were ready to hand off. I also compared generated drafts with strong existing outlines and used that to adjust how much detail the tool gave a clinician.</p>
+            <p>We started with one lesson on child development. I worked with the curriculum leads to figure out what the draft needed from the person writing it. I built a tool that pulled relevant material from approved sources and gave the lesson owner a first outline. They could ask for a specific change, compare the revision with the first draft, and decide what was ready to hand off for slides.</p>
+            <p>The learning objectives were a starting point. We also wanted to know what the clinician would make sure to cover, which example they’d use, and where a new clinician might get stuck. One idea was to have them talk through those questions in a short voice note and use that as input for the outline. I built the first version in Cursor. We picked a few strong lessons to show what good looked like. I set up the tool to pull relevant material for the specific lesson, using its audience, objectives, length, and must-cover points.</p>
+            <p>I turned that first version into an app where someone could pick a lesson from the curriculum, start with its objectives, and generate an outline. The draft gave them a teaching sequence, examples, and places to pause or practice. When an author gave feedback, the app produced a new draft and kept the earlier one. I added a history of revisions and a way to see which lessons were ready to hand off.</p>
+          </div>
+        </section>
+
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">How we tested it</button></h2>
+          <div class="collapse-body">
+            <p>I compared generated drafts with strong outlines the team already had and looked for the level of detail an instructor could work from. A clinical lead reviewed an early core outline. The tool could check whether a required topic appeared in the draft. The clinician could tell whether the explanation and examples were good enough to teach from.</p>
+            <p>A draft could mention a required point and pass the coverage check, but still leave the instructor to come up with an example or figure out what to ask learners to practice. That gave me something specific to improve. I built the review decision into the workflow so the lesson owner could ask for a change and compare both versions before handing the outline off. The testing I can speak to was on draft outlines and the review process.</p>
           </div>
         </section>
       </div>
 
       <figure class="case-figure" id="lesson-planning" aria-labelledby="lesson-heading">
         <p class="figure-kicker">Lesson Planning</p>
-        <h2 id="lesson-heading">What a lesson owner changes after the first draft</h2>
+        <h2 id="lesson-heading">From a training brief to a revision the author can judge</h2>
         <div class="figure-stage">
           <div class="figure-controls" role="group" aria-label="Compare the first draft and revision">
-            <button type="button" aria-pressed="false" aria-controls="lesson-first">First draft</button>
-            <button type="button" aria-pressed="true" aria-controls="lesson-revision">After feedback</button>
+            <button type="button" aria-pressed="true" aria-controls="lesson-first">First draft</button>
+            <button type="button" aria-pressed="false" aria-controls="lesson-revision">After feedback</button>
           </div>
           <div class="figure-states">
-          <div id="lesson-first" class="figure-state" hidden>
+          <div id="lesson-first" class="figure-state">
             <div class="figure-pair">
               <section class="figure-sheet">
-                <h3>Lesson brief</h3>
+                <h3>Training brief</h3>
                 <p>By the end, a new hire can give a clear handoff for an unfinished task.</p>
+                <p class="note">Required topic: unfinished-task handoff.</p>
               </section>
               <section class="figure-sheet">
-                <h3>Draft outline</h3>
+                <h3>First draft</h3>
                 <p>Describe the open task, name the next owner, and explain what to do next.</p>
+                <p class="note">Coverage check: required topic is present.</p>
               </section>
             </div>
             <section class="figure-callout">
               <h3>Author feedback</h3>
-              <p>Give the new hire a handoff they can practice saying before the discussion.</p>
+              <p>Give the new hire a handoff they can practice saying. The coverage check can confirm the topic is there. The author decides if the outline is specific enough to teach.</p>
             </section>
           </div>
-          <div id="lesson-revision" class="figure-state">
+          <div id="lesson-revision" class="figure-state" hidden>
             <div class="figure-pair">
               <section class="figure-sheet">
-                <h3>Author feedback</h3>
+                <h3>Author request</h3>
                 <p>Give the new hire a handoff they can practice saying before the discussion.</p>
               </section>
               <section class="figure-sheet">
                 <h3>Revised outline</h3>
                 <p><mark>Pair practice:</mark> “The room checklist is started. Jordan, can you finish the supplies check before the next shift?”</p>
+                <p class="note">Coverage check: required topic is still present.</p>
               </section>
             </div>
             <section class="figure-callout">
-              <h3>Before handoff</h3>
-              <p>The lesson owner compares the two versions and decides whether the revised outline is ready for slides.</p>
+              <h3>Ready for slides?</h3>
+              <p>The author compares the two versions and chooses whether the revision is ready for slides.</p>
             </section>
           </div>
           </div>
         </div>
-        <figcaption>Fictional training example. The draft and revision are written for this walkthrough.</figcaption>
+        <figcaption>Fictional training example about handing off an unfinished task. The draft and revision are written for this walkthrough.</figcaption>
       </figure>
 
       <div class="prose">
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What the team got out of it</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What changed</button></h2>
           <div class="collapse-body">
-            <p>The tool gave the training team a way to go from a curriculum objective to an outline a clinician could review and hand off for slides. The sample outlines show what that looked like: a clear set of objectives, points in the order you'd teach them, examples and practice prompts, and a list of what the draft drew from. The clinician could focus their feedback on what a new hire needed to learn and leave the next person with a draft they could work from.</p>
+            <p>The curriculum covered 131 lessons. The outline step went from about 30–45 minutes to 10–20 minutes. Lesson owners had a draft to review and revise before handing it off for slides. I don’t have a measured learning outcome to report.</p>
+            <p>The sample outlines show what that looked like: a clear set of objectives, points in the order you’d teach them, examples and practice prompts, and a list of what the draft drew from. The clinician could focus their feedback on what a new hire needed to learn and leave the next person with a draft they could work from.</p>
           </div>
         </section>
 
         <section class="collapse-section outcome-section">
           <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
           <div class="collapse-body">
-            <p class="outcome-copy"><span class="stat" data-count-to="131">131</span> lessons produced for clinical directors. Time per lesson went from <span class="stat">30-45 minutes</span> to <span class="stat">10-20</span>.</p>
+            <p class="outcome-copy"><span class="stat" data-count-to="131">131</span> lesson outlines. Time to prepare a lesson outline went from <span class="stat">30–45 minutes</span> to <span class="stat">10–20 minutes</span>.</p>
           </div>
         </section>
 

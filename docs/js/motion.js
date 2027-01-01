@@ -40,14 +40,26 @@ function countUp(el) {
 function lightFigure(figure) {
   if (figure.dataset.lit === "true") return;
   figure.dataset.lit = "true";
-  const steps = [...figure.querySelectorAll(".figure-state:not([hidden]) .figure-sheet, .figure-state:not([hidden]) .figure-callout")];
+  const visibleSteps = [...figure.querySelectorAll(".figure-sheet, .figure-callout")].filter((step) => !step.closest(".figure-state[hidden]"));
+  const hiddenSteps = [...figure.querySelectorAll(".figure-state[hidden] .figure-sheet, .figure-state[hidden] .figure-callout")];
   if (reduceMotion.matches) {
-    for (const step of steps) step.classList.add("is-lit");
+    for (const step of [...visibleSteps, ...hiddenSteps]) step.classList.add("is-lit");
     return;
   }
-  steps.forEach((step, index) => {
+  visibleSteps.forEach((step, index) => {
     window.setTimeout(() => step.classList.add("is-lit"), index * 180);
   });
+  window.setTimeout(() => {
+    for (const step of hiddenSteps) step.classList.add("is-lit");
+  }, visibleSteps.length * 180);
+}
+
+// Start the figure sequence once any part of it is on screen.
+function maybeLightFigures() {
+  for (const figure of figures) {
+    const rect = figure.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) lightFigure(figure);
+  }
 }
 
 const countEls = [...document.querySelectorAll("[data-count-to]")];
@@ -64,8 +76,11 @@ if (reduceMotion.matches) {
       if (entry.target.matches(".case-figure")) lightFigure(entry.target);
       observer.unobserve(entry.target);
     }
-  }, { threshold: 0.45 });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
 
   for (const el of countEls) observer.observe(el);
   for (const figure of figures) observer.observe(figure);
+  maybeLightFigures();
+  window.addEventListener("scroll", maybeLightFigures, { passive: true });
+  window.addEventListener("resize", maybeLightFigures);
 }

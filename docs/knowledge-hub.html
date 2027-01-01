@@ -24,12 +24,16 @@
         <p class="eyebrow"><span class="project-num">01</span> / Internal web app</p>
         <h1>Knowledge Hub</h1>
         <p class="deck">I built one place for staff to find the guidance that applied to them</p>
-        <p class="tldr"><strong>TLDR</strong> · I built a searchable handbook so staff can start with the question they have. Handbook owners can update a page and check that the change landed. It is in pilot and rolling out to 2,000+ staff.</p>
       </header>
 
       <div class="prose">
-        <p>At Soar, the original staff handbooks lived in Google Docs, and guidance was shared through the intranet. Staff included clinicians, technicians, and operations teams working across locations. A person looking up how to handle a handoff or who to contact could find two similar documents and still need to ask a colleague which one to follow.</p>
-        <p>I built a searchable handbook so staff could start with the question they had and handbook owners could manage what showed up in the reader.</p>
+        <section class="collapse-section">
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">The problem</button></h2>
+          <div class="collapse-body">
+            <p>Our handbooks lived in Google Docs, and staff found guidance through the intranet. You could find two versions of a process and still have to ask someone which one applied to your role or location. Handbook owners had the other side of the problem. When guidance changed, they needed a way to check that staff could find the updated version.</p>
+            <p>Staff included clinicians, technicians, and operations teams working across locations. The unit they needed was often one answer in the middle of a long document. If the answer was unclear, someone else on the team had to interpret it for them. When a process changed, handbook owners also had to find the places it was described and decide whether differences were intentional. An internal review had already found inconsistencies that made it through an earlier update cycle.</p>
+          </div>
+        </section>
 
         <div class="meta-list">
           <p><strong>My role</strong> · I built the reader, API, search, sync jobs, and admin tools, and set up CI and deployment.</p>
@@ -37,31 +41,49 @@
         </div>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">Staff needed to find an answer inside the handbook</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What I built and why</button></h2>
           <div class="collapse-body">
-            <p>The handbooks were useful, but the unit staff needed was often one answer in the middle of a long document. The title of a document also couldn't tell someone whether the guidance applied to their location or role. If the answer was unclear, someone else on the team had to interpret it for them. Meanwhile, when a process changed, handbook owners had to find the places it was described and decide whether differences were intentional. An internal review had already found inconsistencies that made it through an earlier update cycle.</p>
-            <p>That gave me two problems to solve. The reading experience needed to be easy enough for someone who didn't know how the documents were organized. The update process needed to be understandable to whoever was responsible for keeping the guidance current.</p>
+            <p>I built a searchable handbook that synced its content from Notion. Staff could browse by handbook and section or search for the question they had. When long pages caused syncs to time out, I moved refreshes into background jobs so handbook owners could check progress and retry a single page.</p>
+            <p>I used Notion as the editing surface and synced the content into MySQL. The reader is organized by handbook, section, and page, so the way staff navigated didn’t have to follow the location of the source file. I used metadata to organize content and added a view of searches that returned nothing. That gave an admin a way to see which questions the hub wasn’t answering and check whether the issue was a missing page or simply different wording. I documented how to deploy and troubleshoot the app so the setup was usable beyond my own machine.</p>
           </div>
         </section>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I separated the reading experience from the editing experience</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">How we tested it</button></h2>
           <div class="collapse-body">
-            <p>I used Notion as the editing surface for the hub and synced the content into MySQL. From there I built a reader organized by handbook, section, and page, so the way staff navigated didn't have to follow the location of the source file. I used metadata to organize content and tested the same role and region filters in both browse and search. I also added a view of searches that returned nothing. That gave an admin a way to see which questions the hub wasn't answering and check whether the issue was a missing page or simply different wording.</p>
-            <p>We tested the reading experience with sample content while the team worked through connecting real handbook materials. That let us evaluate how the product would work before making a broader decision about content and access.</p>
+            <p>We synced sample handbook pages and checked what came through. I built an admin test view that let us try different roles and regions, then check whether the same guidance appeared in both browse and search. That gave us a way to check the reader before connecting real materials.</p>
+            <p>I could test that with sample profiles while we worked through how staff access would be handled. The sample tests helped us check how content moved through the hub.</p>
           </div>
         </section>
       </div>
 
       <figure class="case-figure" id="knowledge-hub" aria-labelledby="hub-heading">
         <p class="figure-kicker">Knowledge Hub</p>
-        <h2 id="hub-heading">How a handbook update gets back to staff</h2>
+        <h2 id="hub-heading">Two sides of a handbook update</h2>
         <div class="figure-stage">
           <div class="figure-controls" role="group" aria-label="View a handbook update from either role">
-            <button type="button" aria-pressed="true" aria-controls="hub-reader">Staff view</button>
             <button type="button" aria-pressed="false" aria-controls="hub-admin">Handbook owner view</button>
+            <button type="button" aria-pressed="true" aria-controls="hub-reader">Staff view</button>
           </div>
           <div class="figure-states">
+          <div id="hub-admin" class="figure-state" hidden>
+            <div class="figure-pair">
+              <section class="figure-sheet">
+                <h3>Source page</h3>
+                <p>Edit the <mark>Shift handoff</mark> page.</p>
+                <p class="note">Sample role: operations lead. Sample region: North. This is a simulation, not live access control.</p>
+              </section>
+              <section class="figure-sheet">
+                <h3>Refresh status</h3>
+                <p>Single-page refresh</p>
+                <p><mark>Completed</mark></p>
+              </section>
+            </div>
+            <section class="figure-callout">
+              <h3>What the owner can check</h3>
+              <p>The shift-handoff edit went through a single-page refresh and finished.</p>
+            </section>
+          </div>
           <div id="hub-reader" class="figure-state">
             <div class="figure-pair">
               <section class="figure-sheet">
@@ -70,56 +92,33 @@
               </section>
               <section class="figure-sheet">
                 <h3>Handbook result</h3>
-                <p><mark>Shift handoff</mark> · Operations Handbook</p>
-                <p class="note">Open the section to see who owns the next step.</p>
+                <p><mark>Shift handoff</mark> · updated section</p>
+                <p class="note">The search returns the refreshed guidance.</p>
               </section>
             </div>
             <section class="figure-callout">
-              <h3>What the reader gets</h3>
-              <p>A direct route to the relevant section of the handbook.</p>
-            </section>
-          </div>
-          <div id="hub-admin" class="figure-state" hidden>
-            <div class="figure-pair">
-              <section class="figure-sheet">
-                <h3>Source page</h3>
-                <p>Update the Shift handoff page in Notion.</p>
-              </section>
-              <section class="figure-sheet">
-                <h3>Refresh status</h3>
-                <p><mark>Single-page refresh complete</mark></p>
-                <p class="note">Check the refreshed page in the hub.</p>
-              </section>
-            </div>
-            <section class="figure-callout">
-              <h3>What the owner can verify</h3>
-              <p>The changed page refreshed successfully without a full workspace sync.</p>
+              <h3>What staff see</h3>
+              <p>A search that returns the updated shift-handoff section.</p>
             </section>
           </div>
           </div>
         </div>
-        <figcaption>Fictional handbook example from the two sides of the workflow. The hub is in production and still in pilot.</figcaption>
+        <figcaption>Fictional handbook update. The role and region labels are a simulation, not live access control. The hub is in production and still in pilot.</figcaption>
       </figure>
 
       <div class="prose">
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">I built a refresh process an admin could troubleshoot</button></h2>
+          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What changed</button></h2>
           <div class="collapse-body">
-            <p>Some pages took long enough to fetch that the request hit a timeout. I moved the refresh work into background jobs so an admin could start a sync, see whether it finished, and troubleshoot a failure. I also built a single-page refresh for cases where only one page needed to change. I documented how to deploy and troubleshoot the app so the setup was usable beyond my own machine.</p>
-          </div>
-        </section>
-
-        <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What the build made possible</button></h2>
-          <div class="collapse-body">
-            <p>We pushed Knowledge Hub to a production site, and it's still in pilot. Someone maintaining the hub can edit a source page, check that the update landed, and find the refreshed guidance through search. They can also see what people searched for without finding an answer. The pilot gives Clinical Enterprise and engineering a way to evaluate how to organize guidance longer term, including whether to use whole handbook pages or smaller sections that can be reused across them.</p>
+            <p>We pushed the hub to a production site, and it’s still in pilot. Handbook owners can check whether an update landed, refresh an individual page, and see which searches came back empty. The rollout target is 2,000+ staff across 50+ centers. I don’t have pilot usage data to report yet.</p>
+            <p>The pilot gives Clinical Enterprise and engineering a way to evaluate how to organize guidance longer term, including whether to use whole handbook pages or smaller sections that can be reused across them.</p>
           </div>
         </section>
 
         <section class="collapse-section outcome-section">
           <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
           <div class="collapse-body">
-            <p class="outcome-copy">In pilot now, rolling out to <span class="stat" data-count-to="2000" data-count-suffix="+" data-count-comma="true">2,000+</span> staff across <span class="stat" data-count-to="50" data-count-suffix="+">50+</span> centers.</p>
+            <p class="outcome-copy">The production site is still in pilot. The rollout target is <span class="stat" data-count-to="2000" data-count-suffix="+" data-count-comma="true">2,000+</span> staff across <span class="stat" data-count-to="50" data-count-suffix="+">50+</span> centers.</p>
           </div>
         </section>
       </div>
