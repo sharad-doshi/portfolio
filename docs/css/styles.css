@@ -149,6 +149,15 @@ a:focus-visible {
   animation-delay: calc(var(--i) * 28ms);
 }
 
+.hero-letter:not(.hero-space) {
+  animation:
+    hero-letter-in 420ms ease both,
+    hero-letter-bounce 7s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * 28ms),
+    calc(7s + var(--i) * 45ms);
+}
+
 .hero-space {
   width: 0.28em;
 }
@@ -184,6 +193,15 @@ a:focus-visible {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes hero-letter-bounce {
+  0%, 8%, 100% {
+    translate: 0 0;
+  }
+  3.5% {
+    translate: 0 -0.14em;
   }
 }
 
