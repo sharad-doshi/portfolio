@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Goal Comparison · Sharad Doshi</title>
+    <title>Goal Concordance · Sharad Doshi</title>
     <meta name="description" content="I built a way to tell which clinical reports actually needed a closer look.">
-    <meta property="og:title" content="Goal Comparison · Sharad Doshi">
+    <meta property="og:title" content="Goal Concordance · Sharad Doshi">
     <meta property="og:description" content="I built a way to tell which clinical reports actually needed a closer look.">
     <meta property="og:image" content="og.png">
     <meta property="og:type" content="article">
@@ -21,14 +21,14 @@
 
     <main id="main" class="case">
       <header class="case-header">
-        <p class="eyebrow"><span class="project-num">02</span> / Internal tool</p>
-        <h1>Goal Comparison</h1>
+        <p class="eyebrow"><span class="project-num">01</span> / Internal tool</p>
+        <h1>Goal Concordance</h1>
         <p class="deck">I built a way to tell which clinical reports actually needed a closer look</p>
       </header>
 
       <div class="prose">
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">The problem</button></h2>
+          <h2>The problem</h2>
           <div class="collapse-body">
             <p>We were getting audited by payors, and our compliance team was spending about <strong>90 minutes per client</strong> checking whether treatment goals carried forward from one report to the next. Even a small wording change could matter. If a child was previously expected to ask for help independently and the new report said “with a prompt,” the reviewer had to work out whether the expectation had changed on purpose.</p>
             <p>For each client, someone opened the previous report and the new one side by side. A goal might also disappear because the child mastered it, because the clinician decided to stop working on it, or because it was left out of the report. Those are different situations. The compliance team needed to see what changed and decide whether to ask the clinician about it. Getting to that point meant digging through tables in two reports and figuring out which goals and smaller targets belonged together.</p>
@@ -36,7 +36,7 @@
         </section>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What I built and why</button></h2>
+          <h2>What I built and why</h2>
           <div class="collapse-body">
             <p>We tried pulling goals straight from our electronic health record. Getting a reliable pull was harder than we expected, and the spreadsheet from an existing converter didn’t match what we saw in the report. I built my own converter and a local PDF parser so we could check the extracted goals against the reports the audit team actually read. Then I built the comparison rules and a reviewer interface that showed people where to look.</p>
             <p>That was the turning point for me. If we got a goal or its status wrong at the extraction step, the comparison could tell a reviewer that something had changed when it hadn’t. I sat down with a clinical reviewer to check the converter against a report. A smaller target usually belongs under a broader goal, but some goals stand on their own. Those were things the reviewer could tell by reading the report that I needed to make explicit in the parser.</p>
@@ -46,7 +46,7 @@
       </div>
 
       <figure class="case-figure" id="goal-extraction" aria-labelledby="extract-heading">
-        <p class="figure-kicker">Goal Comparison</p>
+        <p class="figure-kicker">Goal Concordance</p>
         <h2 id="extract-heading">Report excerpt to extracted rows</h2>
         <div class="figure-stage">
           <div class="figure-pair">
@@ -64,12 +64,12 @@
             </section>
           </div>
         </div>
-        <figcaption>Fictional example. Before comparing reports, I checked that the extracted targets still belonged to the right goals.</figcaption>
+        <figcaption>Example reports, not real client data. Timing is for the full client review.</figcaption>
       </figure>
 
       <div class="prose">
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">How we tested it</button></h2>
+          <h2>How we tested it</h2>
           <div class="collapse-body">
             <p>A clinical reviewer and I checked the extracted rows against the original report. We counted mastered goals and checked whether smaller targets appeared under the right goal. For the comparison itself, reviewer feedback helped me find cases where a goal looked missing because the reports grouped it differently. I refined the rules and added regression tests for known failures. We leaned toward flagging an uncertain case because a missed change could go by without anyone opening the report. I don’t have a measured accuracy rate to report.</p>
             <p>I tested extraction and comparison separately. A goal the parser missed could look exactly like a goal the clinician had left out. For comparison, a goal can look different because the wording changed, or because the clinician changed what they were measuring. Those should get different treatment. I also added regression tests for parsing gaps and goals marked discontinued or on hold. An extra flag costs review time. The reviewer still decides what to follow up on.</p>
@@ -78,7 +78,7 @@
       </div>
 
       <figure class="case-figure" id="goal-comparison" aria-labelledby="goal-heading">
-        <p class="figure-kicker">Goal Comparison</p>
+        <p class="figure-kicker">Goal Concordance</p>
         <h2 id="goal-heading">Reviewer walkthrough</h2>
         <div class="figure-stage">
           <div class="figure-controls" role="group" aria-label="Compare two report examples">
@@ -120,12 +120,12 @@
           </div>
           </div>
         </div>
-        <figcaption>Fictional report excerpts. The timing applies to the full client review, not the time to read this single row.</figcaption>
+        <figcaption>Example reports, not real client data. Timing is for the full client review.</figcaption>
       </figure>
 
       <div class="prose">
         <table class="rule-table">
-          <caption>Fictional examples of what the rules checked, not results from a test dataset.</caption>
+          <caption>Example checks from the comparison rules.</caption>
           <thead>
             <tr>
               <th scope="col">Example</th>
@@ -153,7 +153,7 @@
         </table>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What changed</button></h2>
+          <h2>What changed</h2>
           <div class="collapse-body">
             <p>We pushed the tool to production, and the audit team uses it to review reports. Cases where the goals line up need no manual review. Flagged cases take about 20 minutes, and the reviewer can start with the specific goal and decide whether to follow up.</p>
             <p>When a case is flagged, the reviewer can see the older and newer versions and decide if there’s a question for the clinician. That’s the part of the review that needs their judgment. The tool finds where to look.</p>
@@ -161,9 +161,9 @@
         </section>
 
         <section class="collapse-section outcome-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
+          <h2>Outcome</h2>
           <div class="collapse-body">
-            <p class="outcome-copy">The audit team reviews <span class="stat" data-count-to="40">40</span> cases a month. A complete client review took about <span class="stat" data-count-to="90" data-count-suffix=" minutes">90 minutes</span> before. Aligned cases need no manual review. Flagged cases take about <span class="stat" data-count-to="20" data-count-suffix=" minutes">20 minutes</span> for the full client review. That returned roughly <span class="stat" data-count-to="50" data-count-suffix="+ hours">50+ hours</span> a month back to the audit team.</p>
+            <p class="outcome-copy"><span class="stat" data-count-to="40">40</span> cases a month. Roughly <span class="stat" data-count-to="50" data-count-suffix="+ hours">50+ hours</span> back to the audit team.</p>
           </div>
         </section>
 
@@ -174,8 +174,8 @@
       </div>
 
       <nav class="case-nav" aria-label="Case study">
-        <a href="knowledge-hub.html">Previous: Knowledge Hub</a>
-        <a href="lesson-planning.html">Next: Lesson Planning Tool</a>
+        <a href="index.html#work">Back to selected work</a>
+        <a href="knowledge-hub.html">Next: Knowledge Hub</a>
       </nav>
     </main>
 

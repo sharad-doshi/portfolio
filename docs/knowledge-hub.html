@@ -21,27 +21,22 @@
 
     <main id="main" class="case">
       <header class="case-header">
-        <p class="eyebrow"><span class="project-num">01</span> / Internal web app</p>
+        <p class="eyebrow"><span class="project-num">02</span> / Internal web app</p>
         <h1>Knowledge Hub</h1>
         <p class="deck">I built one place for staff to find the guidance that applied to them</p>
       </header>
 
       <div class="prose">
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">The problem</button></h2>
+          <h2>The problem</h2>
           <div class="collapse-body">
             <p>Our handbooks lived in Google Docs, and staff found guidance through the intranet. You could find two versions of a process and still have to ask someone which one applied to your role or location. Handbook owners had the other side of the problem. When guidance changed, they needed a way to check that staff could find the updated version.</p>
             <p>Staff included clinicians, technicians, and operations teams working across locations. The unit they needed was often one answer in the middle of a long document. If the answer was unclear, someone else on the team had to interpret it for them. When a process changed, handbook owners also had to find the places it was described and decide whether differences were intentional. An internal review had already found inconsistencies that made it through an earlier update cycle.</p>
           </div>
         </section>
 
-        <div class="meta-list">
-          <p><strong>My role</strong> · I built the reader, API, search, sync jobs, and admin tools, and set up CI and deployment.</p>
-          <p><strong>Stack</strong> · React, TypeScript, Express, tRPC, MySQL, Notion API, Railway</p>
-        </div>
-
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What I built and why</button></h2>
+          <h2>What I built and why</h2>
           <div class="collapse-body">
             <p>I built a searchable handbook that synced its content from Notion. Staff could browse by handbook and section or search for the question they had. When long pages caused syncs to time out, I moved refreshes into background jobs so handbook owners could check progress and retry a single page.</p>
             <p>I used Notion as the editing surface and synced the content into MySQL. The reader is organized by handbook, section, and page, so the way staff navigated didn’t have to follow the location of the source file. I used metadata to organize content and added a view of searches that returned nothing. That gave an admin a way to see which questions the hub wasn’t answering and check whether the issue was a missing page or simply different wording. I documented how to deploy and troubleshoot the app so the setup was usable beyond my own machine.</p>
@@ -49,10 +44,10 @@
         </section>
 
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">How we tested it</button></h2>
+          <h2>How we tested it</h2>
           <div class="collapse-body">
             <p>We synced sample handbook pages and checked what came through. I built an admin test view that let us try different roles and regions, then check whether the same guidance appeared in both browse and search. That gave us a way to check the reader before connecting real materials.</p>
-            <p>I could test that with sample profiles while we worked through how staff access would be handled. The sample tests helped us check how content moved through the hub.</p>
+            <p>I could test that with sample profiles while we worked through how staff access would be handled. The sample tests helped us check how content moved through the hub. I don’t have pilot usage data to report yet.</p>
           </div>
         </section>
       </div>
@@ -71,7 +66,7 @@
               <section class="figure-sheet">
                 <h3>Source page</h3>
                 <p>Edit the <mark>Shift handoff</mark> page.</p>
-                <p class="note">Sample role: operations lead. Sample region: North. This is a simulation, not live access control.</p>
+                <p class="note">Sample role: operations lead. Sample region: North.</p>
               </section>
               <section class="figure-sheet">
                 <h3>Refresh status</h3>
@@ -103,29 +98,34 @@
           </div>
           </div>
         </div>
-        <figcaption>Fictional handbook update. The role and region labels are a simulation, not live access control. The hub is in production and still in pilot.</figcaption>
+        <figcaption>Example update. Roles and regions are made up for this walkthrough.</figcaption>
       </figure>
 
       <div class="prose">
         <section class="collapse-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">What changed</button></h2>
+          <h2>What changed</h2>
           <div class="collapse-body">
-            <p>We pushed the hub to a production site, and it’s still in pilot. Handbook owners can check whether an update landed, refresh an individual page, and see which searches came back empty. The rollout target is 2,000+ staff across 50+ centers. I don’t have pilot usage data to report yet.</p>
+            <p>We pushed the hub to a production site, and it’s still in pilot. Handbook owners can check whether an update landed, refresh an individual page, and see which searches came back empty. The rollout target is 2,000+ staff across 50+ centers.</p>
             <p>The pilot gives Clinical Enterprise and engineering a way to evaluate how to organize guidance longer term, including whether to use whole handbook pages or smaller sections that can be reused across them.</p>
           </div>
         </section>
 
         <section class="collapse-section outcome-section">
-          <h2><button type="button" class="collapse-toggle" aria-expanded="true">Outcome</button></h2>
+          <h2>Outcome</h2>
           <div class="collapse-body">
-            <p class="outcome-copy">The production site is still in pilot. The rollout target is <span class="stat" data-count-to="2000" data-count-suffix="+" data-count-comma="true">2,000+</span> staff across <span class="stat" data-count-to="50" data-count-suffix="+">50+</span> centers.</p>
+            <p class="outcome-copy">Rollout target: <span class="stat" data-count-to="2000" data-count-suffix="+" data-count-comma="true">2,000+</span> staff across <span class="stat" data-count-to="50" data-count-suffix="+">50+</span> centers.</p>
           </div>
         </section>
+
+        <div class="meta-list">
+          <p><strong>What I built</strong> · I built the reader, API, search, sync jobs, and admin tools, and set up CI and deployment.</p>
+          <p><strong>Stack</strong> · React, TypeScript, Express, tRPC, MySQL, Notion API, Railway</p>
+        </div>
       </div>
 
       <nav class="case-nav" aria-label="Case study">
-        <a href="index.html#work">Back to selected work</a>
-        <a href="goal-comparison.html">Next: Goal Comparison</a>
+        <a href="goal-comparison.html">Previous: Goal Concordance</a>
+        <a href="lesson-planning.html">Next: Lesson Planning Tool</a>
       </nav>
     </main>
 

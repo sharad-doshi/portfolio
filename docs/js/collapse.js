@@ -18,9 +18,8 @@ function setBodyHeight(section) {
 
 // Open or close one section and keep the current scroll position steady.
 function setCollapsed(section, collapsed) {
-  const toggle = section.querySelector(".collapse-toggle");
   const body = section.querySelector(".collapse-body");
-  if (!toggle || !body) return;
+  if (!body) return;
   if (section.classList.contains("is-collapsed") === collapsed) return;
 
   const before = section.getBoundingClientRect().height;
@@ -32,7 +31,6 @@ function setCollapsed(section, collapsed) {
     section.classList.add("is-collapsed");
     body.style.maxHeight = "0px";
   }
-  toggle.setAttribute("aria-expanded", String(!collapsed));
 
   const after = section.getBoundingClientRect().height;
   if (section.getBoundingClientRect().bottom < 0) {
@@ -41,17 +39,7 @@ function setCollapsed(section, collapsed) {
 }
 
 for (const section of sections) {
-  const toggle = section.querySelector(".collapse-toggle");
   setBodyHeight(section);
-  toggle?.addEventListener("click", () => {
-    if (skipCollapse()) return;
-    const collapsed = section.classList.contains("is-collapsed");
-    setCollapsed(section, !collapsed);
-    if (collapsed) {
-      ignoreScrollUntil = Date.now() + 500;
-      section.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
-    }
-  });
 }
 
 // Collapse sections that have left the viewport, and reopen them on the way back.

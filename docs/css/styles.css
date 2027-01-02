@@ -335,8 +335,14 @@ a:focus-visible {
 }
 
 .project-facts .project-outcome,
-.project-facts .project-outcome strong {
+.project-facts .project-outcome strong,
+.project .project-outcome {
   color: var(--accent);
+}
+
+.project .project-outcome {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
 }
 
 .project .read-link {
